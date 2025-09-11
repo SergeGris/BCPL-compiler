@@ -98,3 +98,19 @@ The `cleanup_duplicates.py` utility was executed to remove redundant files with 
 A total of 292 duplicate artifacts were deleted from legacy build archives and tools directories, while five differing copies
 were preserved under `archive/duplicates/` with canonical filenames. Subsequent verification confirmed no remaining files
 match the duplicate pattern.
+
+## 2025-09 Repository Audit Snapshot
+
+- Current commit: updated after removing generated documentation from version control.
+- Total tracked files (post-cleanup): 4724
+- Composition highlights (top categories):
+  - Make: 1115, CMake: 966, Other: 571
+  - Build Artifacts: 425, Dependency: 293
+  - Source: C 123, C Header 26, C++ 50, BCPL 76, Assembly 17
+  - Docs/assets: Markdown 60, HTML 28, JS 38, Fonts 80, Sphinx 22
+
+Actions applied in this audit:
+
+- Removed exact duplicates of generated docs (`docs/doxygen/**`, `docs/sphinx/_build/**`) from git.
+- Consolidated duplicate LLVM backend sources by removing `src/llcg.c` (kept `src/llcg.cpp`).
+- Added `docs/README.md` describing docs build policy and kept `docs/REPOSITORY_HYGIENE.md` as a pointer to the root canonical file.
