@@ -38,6 +38,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+extern "C" {
+#include "ir/ocode/reader.h"
+#include "oc.h"
+}
+
 /**
  * @brief Global LLVM context and code generation state
  *
@@ -129,7 +134,26 @@ static void translate(FILE *in) {
  */
 int main(void) {
   init_module();
-  translate(stdin);
+
+  // Prefer unified OCODE reader when available
+  ocode_reader* rdr = ocode_reader_create(stdin);
+  if (rdr) {
+    ocode_inst inst;
+    while (ocode_reader_next(rdr, &inst) > 0) {
+      switch (inst.op) {
+        case S_MULT:
+          // placeholder mapping for now
+          break;
+        default:
+          break;
+      }
+    }
+    ocode_reader_destroy(rdr);
+  } else {
+    // Fallback to legacy placeholder
+    translate(stdin);
+  }
+
   finish_module();
   char *ir = LLVMPrintModuleToString(module);
   fputs(ir, stdout);

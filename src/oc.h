@@ -15,6 +15,10 @@
 
 #pragma once
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Copyright (c) 2012 Robert Nordier. All rights reserved. */
 
 /**
@@ -209,3 +213,7 @@ enum { OPMAX = S_PUTBYTE };
  * OPATTR attributes per operation.
  */
 extern const char optab[][OPATTR];
+
+#ifdef __cplusplus
+}
+#endif

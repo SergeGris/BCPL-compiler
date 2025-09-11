@@ -153,6 +153,16 @@ set_target_properties(bcpl_runtime PROPERTIES
 apply_tooling_flags(bcpl_runtime)
 
 # =============================================================================
+# OCODE READER LIBRARY
+# =============================================================================
+
+add_library(ocode_reader STATIC
+    ir/ocode/reader.c
+)
+target_include_directories(ocode_reader PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+apply_tooling_flags(ocode_reader)
+
+# =============================================================================
 # BCPL CODE GENERATOR
 # =============================================================================
 

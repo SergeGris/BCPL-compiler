@@ -71,7 +71,7 @@ typedef uint64_t bcpl_uword_t;
 /**
  * @brief OCODE operation with enhanced type safety
  */
-typedef enum ocode_op_64 : uint16_t {
+typedef enum ocode_op_64 {
   // Legacy OCODE operations (maintained for compatibility)
   OCODE_TRUE = 4,
   OCODE_FALSE = 5,
@@ -193,7 +193,7 @@ typedef struct load_stack_entry_64 {
       uint32_t offset; ///< Offset for relative addressing
       uint16_t type;   ///< Entry type (X_R, X_P, X_G, etc.)
       uint16_t flags;  ///< Entry-specific flags
-    };
+} ocode_op_64;
   };
 
   // Optimization metadata
