@@ -184,10 +184,45 @@ int main(void) {
           if (a && b) push(LLVMBuildAdd(builder, a, b, "addtmp"));
           break;
         }
+        case S_MINUS: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildSub(builder, a, b, "subtmp"));
+          break;
+        }
         case S_MULT: {
           LLVMValueRef b = pop();
           LLVMValueRef a = pop();
           if (a && b) push(LLVMBuildMul(builder, a, b, "multmp"));
+          break;
+        }
+        case S_NE: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildZExt(builder, LLVMBuildICmp(builder, LLVMIntNE, a, b, "cmptmp"), LLVMInt32Type(), "ext"));
+          break;
+        }
+        case S_LOGAND: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) {
+            // Treat non-zero as true; compute (a!=0 && b!=0)
+            auto a1 = LLVMBuildICmp(builder, LLVMIntNE, a, LLVMConstInt(LLVMInt32Type(), 0, 0), "a1");
+            auto b1 = LLVMBuildICmp(builder, LLVMIntNE, b, LLVMConstInt(LLVMInt32Type(), 0, 0), "b1");
+            auto c1 = LLVMBuildAnd(builder, a1, b1, "land");
+            push(LLVMBuildZExt(builder, c1, LLVMInt32Type(), "ext"));
+          }
+          break;
+        }
+        case S_LOGOR: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) {
+            auto a1 = LLVMBuildICmp(builder, LLVMIntNE, a, LLVMConstInt(LLVMInt32Type(), 0, 0), "a1");
+            auto b1 = LLVMBuildICmp(builder, LLVMIntNE, b, LLVMConstInt(LLVMInt32Type(), 0, 0), "b1");
+            auto c1 = LLVMBuildOr(builder, a1, b1, "lor");
+            push(LLVMBuildZExt(builder, c1, LLVMInt32Type(), "ext"));
+          }
           break;
         }
         case S_EQ: {
