@@ -50,6 +50,9 @@ int  bcir_emit(bcir_prog* p, bcir_inst_t inst);
 int bcir_from_ocode_stream(bcir_prog* p, void* rdr /* ocode_reader* */);
 int bcir_to_ocode_stream(const bcir_prog* p, void* out /* FILE* */);
 
+// Debug/text dump
+int bcir_dump_text(const bcir_prog* p, void* out /* FILE* */);
+
 #ifdef __cplusplus
 }
 #endif
