@@ -178,6 +178,51 @@ int main(void) {
 
       size_t before = vstack.size();
       switch (inst.op) {
+        // Loads and stores rely on index/value on stack: for loads, top is index; for stores, stack has (value, index)
+        case S_LP: // fallthrough
+        case S_LL: {
+          LLVMValueRef idx = pop();
+          if (idx) {
+            LLVMValueRef gep = LLVMBuildInBoundsGEP2(builder, LLVMInt32Type(), locals_arr, &idx, 1, "lptr");
+            LLVMValueRef val = LLVMBuildLoad2(builder, LLVMInt32Type(), gep, "ldl");
+            push(val);
+          }
+          break;
+        }
+        case S_LG: {
+          LLVMValueRef idx = pop();
+          if (idx) {
+            LLVMTypeRef arrT = LLVMArrayType(LLVMInt32Type(), 1024);
+            LLVMValueRef zero = LLVMConstInt(LLVMInt32Type(), 0, 0);
+            LLVMValueRef idxs[2] = { zero, idx };
+            LLVMValueRef gep = LLVMBuildInBoundsGEP2(builder, arrT, globals_arr, idxs, 2, "gptr");
+            LLVMValueRef val = LLVMBuildLoad2(builder, LLVMInt32Type(), gep, "ldg");
+            push(val);
+          }
+          break;
+        }
+        case S_SP: // fallthrough
+        case S_SL: {
+          LLVMValueRef idx = pop();
+          LLVMValueRef val = pop();
+          if (idx && val) {
+            LLVMValueRef gep = LLVMBuildInBoundsGEP2(builder, LLVMInt32Type(), locals_arr, &idx, 1, "lptr");
+            (void)LLVMBuildStore(builder, val, gep);
+          }
+          break;
+        }
+        case S_SG: {
+          LLVMValueRef idx = pop();
+          LLVMValueRef val = pop();
+          if (idx && val) {
+            LLVMTypeRef arrT = LLVMArrayType(LLVMInt32Type(), 1024);
+            LLVMValueRef zero = LLVMConstInt(LLVMInt32Type(), 0, 0);
+            LLVMValueRef idxs[2] = { zero, idx };
+            LLVMValueRef gep = LLVMBuildInBoundsGEP2(builder, arrT, globals_arr, idxs, 2, "gptr");
+            (void)LLVMBuildStore(builder, val, gep);
+          }
+          break;
+        }
         case S_LN: {
           int n = (inst.arg_count > 0) ? inst.args[0] : 0;
           push(LLVMConstInt(LLVMInt32Type(), (unsigned long long)n, 1));
