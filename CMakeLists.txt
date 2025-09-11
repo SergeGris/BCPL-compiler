@@ -1,5 +1,23 @@
 cmake_minimum_required(VERSION 3.20)
 
+# Prefer Clang/LLVM toolchain when available (can be disabled)
+option(USE_CLANG "Prefer Clang/LLVM compilers if found" ON)
+if(USE_CLANG)
+  if(NOT DEFINED CMAKE_C_COMPILER)
+    find_program(_CLANG clang)
+    if(_CLANG)
+      message(STATUS "Preferring Clang for C: ${_CLANG}")
+      set(CMAKE_C_COMPILER ${_CLANG} CACHE FILEPATH "" FORCE)
+    endif()
+  endif()
+  if(NOT DEFINED CMAKE_ASM_COMPILER)
+    if(_CLANG)
+      message(STATUS "Preferring Clang for ASM: ${_CLANG}")
+      set(CMAKE_ASM_COMPILER ${_CLANG} CACHE FILEPATH "" FORCE)
+    endif()
+  endif()
+endif()
+
 project(BCPL_Compiler
     VERSION 2025.1.0
     DESCRIPTION "Modernized BCPL Compiler"

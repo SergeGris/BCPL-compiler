@@ -1,0 +1,54 @@
+param(
+  [Parameter(Mandatory=$false)][string]$ConfigJson = "",
+  [Parameter(Mandatory=$false)][string]$OutDir = "archives/legacy_sources"
+)
+
+$ErrorActionPreference = 'Stop'
+
+if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Force -Path $OutDir | Out-Null }
+
+$items = @()
+if ($ConfigJson -and (Test-Path $ConfigJson)) {
+  $items = Get-Content $ConfigJson | ConvertFrom-Json
+} else {
+  # Placeholder entries; update with authoritative URLs
+  $items = @(
+    @{ name = 'bcpl-reference'; url = 'https://example.invalid/bcpl.zip' },
+    @{ name = 'mcpl-reference'; url = 'https://example.invalid/mcpl.zip' },
+    @{ name = 'cintcode-reference'; url = 'https://example.invalid/cintcode.zip' }
+  )
+}
+
+foreach ($it in $items) {
+  $name = $it.name; $url = $it.url
+  $dest = Join-Path $OutDir $name
+  if (-not (Test-Path $dest)) { New-Item -ItemType Directory -Force -Path $dest | Out-Null }
+  $tmp = New-TemporaryFile
+  Write-Host "Downloading $name from $url ..."
+  try {
+    Invoke-WebRequest -Uri $url -OutFile $tmp -UseBasicParsing -TimeoutSec 120
+  } catch {
+    Write-Warning "Failed to download $url: $_"
+    Remove-Item $tmp -Force
+    continue
+  }
+  # Attempt extraction if archive
+  $ext = [IO.Path]::GetExtension($tmp)
+  try {
+    if ($ext -match '\.zip$') {
+      Add-Type -AssemblyName System.IO.Compression.FileSystem
+      [IO.Compression.ZipFile]::ExtractToDirectory($tmp, $dest)
+    } else {
+      # Leave as-is for manual handling
+      Move-Item $tmp (Join-Path $dest "download$ext") -Force
+      continue
+    }
+  } catch {
+    Write-Warning "Failed to extract $name: $_"
+  } finally {
+    if (Test-Path $tmp) { Remove-Item $tmp -Force }
+  }
+}
+
+Write-Host "Done. Sources placed under $OutDir"
+
