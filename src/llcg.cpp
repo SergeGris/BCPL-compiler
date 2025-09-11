@@ -1,5 +1,5 @@
 /**
- * @file llcg.c
+ * @file llcg.cpp
  * @brief Experimental LLVM IR backend for the BCPL compiler
  * @author BCPL Compiler Team
  * @copyright Copyright (c) 2012 Robert Nordier. All rights reserved.
