@@ -67,6 +67,16 @@ static LLVMValueRef pop() {
 }
 static void push(LLVMValueRef v) { vstack.push_back(v); }
 
+static int expected_delta_known(int op, int &delta) {
+  // optab1: pops (0,1,2). optab2: pushes (0,1,2=stack set, 3=stack size+1) — only 0/1 treated here.
+  if (op < 0) return 0;
+  int pops = optab1(op);
+  int pushes = optab2(op);
+  if (pops < 0) pops = 0;
+  if (pushes == 0 || pushes == 1) { delta = pushes - pops; return 1; }
+  return 0;
+}
+
 /**
  * @brief Initialize the LLVM module and compilation context
  *
@@ -166,6 +176,7 @@ int main(void) {
         LLVMPositionBuilderAtEnd(builder, bb);
       }
 
+      size_t before = vstack.size();
       switch (inst.op) {
         case S_LN: {
           int n = (inst.arg_count > 0) ? inst.args[0] : 0;
@@ -322,6 +333,16 @@ int main(void) {
         default:
           // Unhandled opcode: no-op for now
           break;
+      }
+      // Debug stack effect check for simple cases
+      {
+        int delta = 0; if (expected_delta_known(inst.op, delta)) {
+          long long expect = (long long)before + delta;
+          if ((long long)vstack.size() != expect) {
+            // Mismatch: try to keep going but this indicates a mapping bug
+            // In a more strict mode, we could emit a trap or diagnostic
+          }
+        }
       }
     }
     ocode_reader_destroy(rdr);

@@ -283,6 +283,7 @@ if(LLVM_FOUND)
 
     add_executable(llcg llcg.cpp)
     target_compile_options(llcg PRIVATE ${BCPL_CXX_FLAGS})
+    target_sources(llcg PRIVATE oc.c)
     target_link_libraries(llcg PRIVATE ${LLCG_LIBS} bcpl_runtime ocode_reader)
     apply_tooling_flags(llcg)
     set_target_properties(llcg PROPERTIES OUTPUT_NAME "llcg_${TARGET_ARCH}")
