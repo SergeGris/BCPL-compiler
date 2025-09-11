@@ -84,3 +84,27 @@ jobs:
     - name: Test utilities (CMake)
       run: make -C tools BC=build/src/bcplc test
 
+  strict:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Configure with Clang + strict
+      run: |
+        cmake -S . -B build -DUSE_CLANG=ON -DENABLE_TESTS=ON
+        cmake --build build -- -k 0
+    - name: Run tests
+      run: |
+        cd build
+        ctest --output-on-failure
+
+  archives:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+    - uses: actions/checkout@v4
+    - name: Fetch legacy sources (placeholder)
+      shell: bash
+      run: |
+        pwsh -NoLogo -NoProfile -File scripts/fetch_legacy_sources.ps1 || true
+        ls -la archives/legacy_sources || true
+

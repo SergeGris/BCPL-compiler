@@ -1,0 +1,41 @@
+#pragma once
+
+#include <stddef.h>
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef enum {
+  BCIR_OP_CONST,
+  BCIR_OP_ADD,
+  BCIR_OP_MUL,
+  BCIR_OP_EQ,
+  BCIR_OP_LT,
+  BCIR_OP_GT,
+  BCIR_OP_LABEL,
+  BCIR_OP_JUMP,
+  BCIR_OP_JCOND
+} bcir_opcode_t;
+
+typedef struct {
+  bcir_opcode_t op;
+  int32_t args[2];
+  int      argc;
+} bcir_inst_t;
+
+typedef struct bcir_prog bcir_prog;
+
+bcir_prog* bcir_create(void);
+void bcir_destroy(bcir_prog* p);
+int  bcir_emit(bcir_prog* p, bcir_inst_t inst);
+
+// Converters for a small subset
+int bcir_from_ocode_stream(bcir_prog* p, void* rdr /* ocode_reader* */);
+int bcir_to_ocode_stream(const bcir_prog* p, void* out /* FILE* */);
+
+#ifdef __cplusplus
+}
+#endif
+

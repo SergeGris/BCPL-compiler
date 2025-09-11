@@ -1,0 +1,26 @@
+#include "bcir.h"
+#include "../ocode/reader.h"
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct bcir_prog {
+  bcir_inst_t* code;
+  size_t count;
+  size_t cap;
+};
+
+bcir_prog* bcir_create(void){ bcir_prog* p = (bcir_prog*)calloc(1,sizeof(*p)); return p; }
+void bcir_destroy(bcir_prog* p){ if(!p) return; free(p->code); free(p); }
+
+static int grow(bcir_prog* p){ size_t ncap = p->cap? p->cap*2 : 64; void* n = realloc(p->code, ncap*sizeof(p->code[0])); if(!n) return -1; p->code=(bcir_inst_t*)n; p->cap=ncap; return 0; }
+
+int bcir_emit(bcir_prog* p, bcir_inst_t inst){ if(p->count==p->cap){ if(grow(p)<0) return -1; } p->code[p->count++]=inst; return 0; }
+
+int bcir_from_ocode_stream(bcir_prog* p, void* vrdr){ if(!p||!vrdr) return -1; ocode_reader* rdr = (ocode_reader*)vrdr; ocode_inst in; while(ocode_reader_next(rdr,&in)>0){ bcir_inst_t b={0}; switch(in.op){ case 4: b.op=BCIR_OP_CONST; b.args[0]=1; b.argc=1; break; case 5: b.op=BCIR_OP_CONST; b.args[0]=0; b.argc=1; break; case 42: b.op=BCIR_OP_CONST; b.args[0]=(in.arg_count>0)?in.args[0]:0; b.argc=1; break; case 14: b.op=BCIR_OP_ADD; break; case 11: b.op=BCIR_OP_MUL; break; case 20: b.op=BCIR_OP_EQ; break; case 22: b.op=BCIR_OP_LT; break; case 23: b.op=BCIR_OP_GT; break; case 85: b.op=BCIR_OP_JUMP; b.args[0]=(in.arg_count>0)?in.args[0]:-1; b.argc=1; break; case 86: b.op=BCIR_OP_JCOND; b.args[0]=1; b.args[1]=(in.arg_count>0)?in.args[0]:-1; b.argc=2; break; case 87: b.op=BCIR_OP_JCOND; b.args[0]=0; b.args[1]=(in.arg_count>0)?in.args[0]:-1; b.argc=2; break; default: if(in.has_label){ b.op=BCIR_OP_LABEL; b.args[0]=in.label; b.argc=1; } else { continue; } }
+    if(bcir_emit(p,b)<0) return -1; }
+  return 0; }
+
+int bcir_to_ocode_stream(const bcir_prog* p, void* vout){ if(!p||!vout) return -1; FILE* out=(FILE*)vout; for(size_t i=0;i<p->count;i++){ const bcir_inst_t* b=&p->code[i]; switch(b->op){ case BCIR_OP_CONST: fprintf(out, "%d\n", 42); if(b->argc>0) fprintf(out, "%d\n", b->args[0]); break; case BCIR_OP_ADD: fprintf(out, "%d\n", 14); break; case BCIR_OP_MUL: fprintf(out, "%d\n", 11); break; case BCIR_OP_EQ: fprintf(out, "%d\n", 20); break; case BCIR_OP_LT: fprintf(out, "%d\n", 22); break; case BCIR_OP_GT: fprintf(out, "%d\n", 23); break; case BCIR_OP_LABEL: fprintf(out, "L%d\n", b->args[0]); break; case BCIR_OP_JUMP: fprintf(out, "%d %d\n", 85, b->args[0]); break; case BCIR_OP_JCOND: fprintf(out, "%d %d\n", b->args[0]?86:87, b->args[1]); break; default: break; } }
+  return 0; }
+

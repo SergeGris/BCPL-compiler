@@ -180,6 +180,12 @@ add_library(mintcode_reader STATIC
 target_include_directories(mintcode_reader PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 apply_tooling_flags(mintcode_reader)
 
+add_library(bcir STATIC
+    ir/bcir/bcir.c
+)
+target_include_directories(bcir PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+apply_tooling_flags(bcir)
+
 # =============================================================================
 # BCPL CODE GENERATOR
 # =============================================================================

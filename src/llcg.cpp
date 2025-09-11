@@ -50,9 +50,22 @@ extern "C" {
  * the code generation process.
  */
 static LLVMModuleRef module; /**< LLVM module containing generated IR */
-static LLVMBuilderRef
-    builder;              /**< LLVM IR builder for instruction generation */
+static LLVMBuilderRef builder; /**< LLVM IR builder for instruction generation */
 static LLVMValueRef func; /**< Current function being generated */
+
+#include <vector>
+#include <unordered_map>
+
+static std::vector<LLVMValueRef> vstack;
+static std::unordered_map<int, LLVMBasicBlockRef> label_blocks;
+
+static LLVMValueRef pop() {
+  if (vstack.empty()) return nullptr;
+  LLVMValueRef v = vstack.back();
+  vstack.pop_back();
+  return v;
+}
+static void push(LLVMValueRef v) { vstack.push_back(v); }
 
 /**
  * @brief Initialize the LLVM module and compilation context
@@ -140,11 +153,102 @@ int main(void) {
   if (rdr) {
     ocode_inst inst;
     while (ocode_reader_next(rdr, &inst) > 0) {
+      // Handle labels as basic blocks
+      if (inst.has_label) {
+        LLVMBasicBlockRef bb;
+        auto it = label_blocks.find(inst.label);
+        if (it == label_blocks.end()) {
+          bb = LLVMAppendBasicBlock(func, (std::string("L") + std::to_string(inst.label)).c_str());
+          label_blocks[inst.label] = bb;
+        } else {
+          bb = it->second;
+        }
+        LLVMPositionBuilderAtEnd(builder, bb);
+      }
+
       switch (inst.op) {
-        case S_MULT:
-          // placeholder mapping for now
+        case S_LN: {
+          int n = (inst.arg_count > 0) ? inst.args[0] : 0;
+          push(LLVMConstInt(LLVMInt32Type(), (unsigned long long)n, 1));
           break;
+        }
+        case S_TRUE:
+          push(LLVMConstInt(LLVMInt32Type(), 1, 0));
+          break;
+        case S_FALSE:
+          push(LLVMConstInt(LLVMInt32Type(), 0, 0));
+          break;
+        case S_PLUS: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildAdd(builder, a, b, "addtmp"));
+          break;
+        }
+        case S_MULT: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildMul(builder, a, b, "multmp"));
+          break;
+        }
+        case S_EQ: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildZExt(builder, LLVMBuildICmp(builder, LLVMIntEQ, a, b, "cmptmp"), LLVMInt32Type(), "ext"));
+          break;
+        }
+        case S_LS: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildZExt(builder, LLVMBuildICmp(builder, LLVMIntSLT, a, b, "cmptmp"), LLVMInt32Type(), "ext"));
+          break;
+        }
+        case S_GR: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildZExt(builder, LLVMBuildICmp(builder, LLVMIntSGT, a, b, "cmptmp"), LLVMInt32Type(), "ext"));
+          break;
+        }
+        case S_JUMP: {
+          int tgt = (inst.arg_count > 0) ? inst.args[0] : -1;
+          if (tgt >= 0) {
+            LLVMBasicBlockRef bb;
+            auto it = label_blocks.find(tgt);
+            if (it == label_blocks.end()) {
+              bb = LLVMAppendBasicBlock(func, (std::string("L") + std::to_string(tgt)).c_str());
+              label_blocks[tgt] = bb;
+            } else { bb = it->second; }
+            LLVMBuildBr(builder, bb);
+            // Start a new fallthrough block to continue building
+            LLVMBasicBlockRef cont = LLVMAppendBasicBlock(func, "cont");
+            LLVMPositionBuilderAtEnd(builder, cont);
+          }
+          break;
+        }
+        case S_JT:
+        case S_JF: {
+          int tgt = (inst.arg_count > 0) ? inst.args[0] : -1;
+          LLVMValueRef cond = pop();
+          if (cond && tgt >= 0) {
+            // Convert i32 to i1 by comparing != 0
+            LLVMValueRef istrue = LLVMBuildICmp(builder, LLVMIntNE, cond, LLVMConstInt(LLVMInt32Type(), 0, 0), "istrue");
+            if (inst.op == S_JF) {
+              // flip for jump-if-false
+              istrue = LLVMBuildNot(builder, istrue, "isfalse");
+            }
+            LLVMBasicBlockRef bb_tgt;
+            auto it = label_blocks.find(tgt);
+            if (it == label_blocks.end()) {
+              bb_tgt = LLVMAppendBasicBlock(func, (std::string("L") + std::to_string(tgt)).c_str());
+              label_blocks[tgt] = bb_tgt;
+            } else { bb_tgt = it->second; }
+            LLVMBasicBlockRef bb_cont = LLVMAppendBasicBlock(func, "cont");
+            LLVMBuildCondBr(builder, istrue, bb_tgt, bb_cont);
+            LLVMPositionBuilderAtEnd(builder, bb_cont);
+          }
+          break;
+        }
         default:
+          // Unhandled opcode: no-op for now
           break;
       }
     }
