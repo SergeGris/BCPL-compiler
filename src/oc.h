@@ -34,7 +34,7 @@
  * - Function operations (FNAP, RETURN, etc.)
  * - Data operations (GETBYTE, PUTBYTE, etc.)
  */
-typedef enum ocode_op : int {
+typedef enum ocode_op {
   /** @brief Constant true value */
   S_TRUE = 4,
   /** @brief Constant false value */
