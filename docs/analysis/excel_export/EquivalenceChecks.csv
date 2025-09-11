@@ -1,0 +1,5 @@
+"lemma","holds","explanation"
+"OCODE.LP 3 == CINT.LPn 3","True","Loaded value identical (top vs A)"
+"OCODE.LG 7 == CINT.LG 7","True","Loaded value identical (top vs A)"
+"INT.L(P,3);X8 == CINT.LP3;ADD","True","A/B accumulator semantics match"
+"MINT.LOAD_LOCAL 2;LOAD_LOCAL 3;ADD == CINT.LP2;LP3;ADD","True","Final value equality"

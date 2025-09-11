@@ -1,0 +1,79 @@
+[
+  {
+    "category": "load",
+    "mnemonic": "LD r,addr",
+    "operands": "mem",
+    "effect": "reg",
+    "reads": "read",
+    "writes": "Load to register",
+    "mem_access": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "store",
+    "mnemonic": "ST addr,r",
+    "operands": "reg",
+    "effect": "mem",
+    "reads": "write",
+    "writes": "Store register to memory",
+    "mem_access": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "arith",
+    "mnemonic": "ADD/SUB/MUL/DIV r1,r2",
+    "operands": "regs",
+    "effect": "reg",
+    "reads": "Integer arithmetic",
+    "writes": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "fp",
+    "mnemonic": "FADD/FSUB/FMUL/FDIV r1,r2",
+    "operands": "fp regs",
+    "effect": "fp regs",
+    "reads": "Floating-point arithmetic (2014+)",
+    "writes": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "branch",
+    "mnemonic": "BR cc,label",
+    "operands": "flags/regs",
+    "effect": "PC",
+    "reads": "Conditional branch",
+    "writes": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "call",
+    "mnemonic": "CALL entry",
+    "operands": "regs,PC",
+    "effect": "PC,stack",
+    "reads": "Call",
+    "writes": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "return",
+    "mnemonic": "RET",
+    "operands": "PC,stack",
+    "effect": "PC,stack",
+    "reads": "Return",
+    "writes": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  }
+]

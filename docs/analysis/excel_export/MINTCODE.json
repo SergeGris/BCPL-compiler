@@ -1,0 +1,123 @@
+[
+  {
+    "category": "meta",
+    "mnemonic": "REGS",
+    "operands": "Accumulator/stack VM for MCPL; interpreter-driven",
+    "effect": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "reads": null,
+    "writes": null,
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "load",
+    "mnemonic": "LOAD_LOCAL",
+    "operands": "n: index",
+    "effect": "push local",
+    "reads": "frame[n]",
+    "writes": "stack",
+    "mem_access": "read",
+    "description": "Load local",
+    "source_url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+  },
+  {
+    "category": "store",
+    "mnemonic": "STORE_LOCAL",
+    "operands": "n: index",
+    "effect": "pop to local",
+    "reads": "stack",
+    "writes": "frame[n]",
+    "mem_access": "write",
+    "description": "Store local",
+    "source_url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+  },
+  {
+    "category": "global",
+    "mnemonic": "LOAD_GLOBAL",
+    "operands": "g: index",
+    "effect": "push global",
+    "reads": "G[g]",
+    "writes": "stack",
+    "mem_access": "read",
+    "description": "Load global",
+    "source_url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+  },
+  {
+    "category": "arith",
+    "mnemonic": "ADD/SUB/MUL/DIV/MOD",
+    "operands": "in-place",
+    "effect": "A,B",
+    "reads": "A",
+    "writes": "Integer arithmetic",
+    "mem_access": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "logic",
+    "mnemonic": "AND/OR/XOR/NOT",
+    "operands": "in-place",
+    "effect": "A,B",
+    "reads": "A",
+    "writes": "Bitwise ops",
+    "mem_access": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "branch",
+    "mnemonic": "BR cond,label",
+    "operands": "cond",
+    "effect": "PC set",
+    "reads": "A,B,PC",
+    "writes": "PC",
+    "mem_access": "Conditional branch",
+    "description": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "source_url": null
+  },
+  {
+    "category": "call",
+    "mnemonic": "CALL",
+    "operands": "entry",
+    "effect": "call",
+    "reads": "A,P,PC",
+    "writes": "P,PC",
+    "mem_access": "Call function",
+    "description": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "source_url": null
+  },
+  {
+    "category": "return",
+    "mnemonic": "RET",
+    "operands": "return",
+    "effect": "P,PC,A",
+    "reads": "P,PC",
+    "writes": "Return",
+    "mem_access": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "feature",
+    "mnemonic": "PATTERN_MATCH",
+    "operands": "var",
+    "effect": "lowered",
+    "reads": "A,B,S",
+    "writes": "S",
+    "mem_access": "MCPL patterns lower to tests/jumps",
+    "description": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "source_url": null
+  },
+  {
+    "category": "feature",
+    "mnemonic": "EXCEPTION",
+    "operands": "raise/handle",
+    "effect": "runtime",
+    "reads": "stack/handlers",
+    "writes": "stack/PC",
+    "mem_access": "Exceptions native in language",
+    "description": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "source_url": null
+  }
+]

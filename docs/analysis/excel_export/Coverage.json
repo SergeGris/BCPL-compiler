@@ -1,0 +1,62 @@
+[
+  {
+    "sheet": "OCODE",
+    "row_count": "23",
+    "notes": "good (from manual ch.8 tables/examples)"
+  },
+  {
+    "sheet": "INTCODE_core",
+    "row_count": "8",
+    "notes": "complete (8 machine functions)"
+  },
+  {
+    "sheet": "INTCODE_aux",
+    "row_count": "25",
+    "notes": "complete (X1..X25)"
+  },
+  {
+    "sheet": "CINTCODE",
+    "row_count": "14",
+    "notes": "seed (representative, extendable to full catalog)"
+  },
+  {
+    "sheet": "MINTCODE",
+    "row_count": "11",
+    "notes": "family-level semantics (from TR-431)"
+  },
+  {
+    "sheet": "MIAL",
+    "row_count": "6",
+    "notes": "family-level semantics"
+  },
+  {
+    "sheet": "SIAL",
+    "row_count": "7",
+    "notes": "family-level semantics"
+  },
+  {
+    "sheet": "MappingRules",
+    "row_count": "21",
+    "notes": "seed crosswalk"
+  },
+  {
+    "sheet": "EquivalenceChecks",
+    "row_count": "4",
+    "notes": "seed lemmas hold"
+  },
+  {
+    "sheet": "URL_Audit",
+    "row_count": "27",
+    "notes": "granular provenance list"
+  },
+  {
+    "sheet": "Artifacts",
+    "row_count": "15",
+    "notes": "unique items referenced in chat"
+  },
+  {
+    "sheet": "DialectIndex",
+    "row_count": "6",
+    "notes": "dialects + primary docs"
+  }
+]

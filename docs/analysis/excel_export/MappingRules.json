@@ -1,0 +1,149 @@
+[
+  {
+    "from_dialect": "OCODE",
+    "from_form": "LP n",
+    "to_dialect": "CINTCODE",
+    "to_form": "LPn n",
+    "notes": "value: OCODE top == CINT A"
+  },
+  {
+    "from_dialect": "OCODE",
+    "from_form": "LG n",
+    "to_dialect": "CINTCODE",
+    "to_form": "LG n",
+    "notes": "value equivalence"
+  },
+  {
+    "from_dialect": "OCODE",
+    "from_form": "SP n",
+    "to_dialect": "CINTCODE",
+    "to_form": "SPn n",
+    "notes": "store equivalence"
+  },
+  {
+    "from_dialect": "OCODE",
+    "from_form": "SG n",
+    "to_dialect": "CINTCODE",
+    "to_form": "SG n",
+    "notes": "store equivalence"
+  },
+  {
+    "from_dialect": "OCODE",
+    "from_form": "ADD",
+    "to_dialect": "CINTCODE",
+    "to_form": "ADD",
+    "notes": "requires prior loads -> A,B"
+  },
+  {
+    "from_dialect": "OCODE",
+    "from_form": "SUB",
+    "to_dialect": "CINTCODE",
+    "to_form": "SUB",
+    "notes": "requires prior loads -> A,B"
+  },
+  {
+    "from_dialect": "OCODE",
+    "from_form": "MUL",
+    "to_dialect": "CINTCODE",
+    "to_form": "MUL",
+    "notes": "requires prior loads -> A,B"
+  },
+  {
+    "from_dialect": "OCODE",
+    "from_form": "JT Lx",
+    "to_dialect": "CINTCODE",
+    "to_form": "JNE0 t",
+    "notes": "truth convention: nonzero"
+  },
+  {
+    "from_dialect": "OCODE",
+    "from_form": "JF Lx",
+    "to_dialect": "CINTCODE",
+    "to_form": "JEQ0 t",
+    "notes": "truth convention: zero"
+  },
+  {
+    "from_dialect": "INTCODE",
+    "from_form": "L(P,n)",
+    "to_dialect": "CINTCODE",
+    "to_form": "LPn n",
+    "notes": "same local addressing"
+  },
+  {
+    "from_dialect": "INTCODE",
+    "from_form": "L(G,g)",
+    "to_dialect": "CINTCODE",
+    "to_form": "LG g",
+    "notes": "load global"
+  },
+  {
+    "from_dialect": "INTCODE",
+    "from_form": "S(P,n)",
+    "to_dialect": "CINTCODE",
+    "to_form": "SPn n",
+    "notes": "store local"
+  },
+  {
+    "from_dialect": "INTCODE",
+    "from_form": "S(G,g)",
+    "to_dialect": "CINTCODE",
+    "to_form": "SG g",
+    "notes": "store global"
+  },
+  {
+    "from_dialect": "INTCODE",
+    "from_form": "T(I,t)",
+    "to_dialect": "CINTCODE",
+    "to_form": "JNE0 t",
+    "notes": "A!=0"
+  },
+  {
+    "from_dialect": "INTCODE",
+    "from_form": "F(I,t)",
+    "to_dialect": "CINTCODE",
+    "to_form": "JEQ0 t",
+    "notes": "A==0"
+  },
+  {
+    "from_dialect": "INTCODE",
+    "from_form": "X8 (ADD)",
+    "to_dialect": "CINTCODE",
+    "to_form": "ADD",
+    "notes": "A:=B+A"
+  },
+  {
+    "from_dialect": "INTCODE",
+    "from_form": "X9 (SUB)",
+    "to_dialect": "CINTCODE",
+    "to_form": "SUB",
+    "notes": "A:=B-A"
+  },
+  {
+    "from_dialect": "INTCODE",
+    "from_form": "X5 (MUL)",
+    "to_dialect": "CINTCODE",
+    "to_form": "MUL",
+    "notes": "A:=B*A"
+  },
+  {
+    "from_dialect": "MINTCODE",
+    "from_form": "LOAD_LOCAL n",
+    "to_dialect": "CINTCODE",
+    "to_form": "LPn n",
+    "notes": "load local"
+  },
+  {
+    "from_dialect": "MINTCODE",
+    "from_form": "STORE_LOCAL n",
+    "to_dialect": "CINTCODE",
+    "to_form": "SPn n",
+    "notes": "store local"
+  },
+  {
+    "from_dialect": "MINTCODE",
+    "from_form": "LOAD_GLOBAL g",
+    "to_dialect": "CINTCODE",
+    "to_form": "LG g",
+    "notes": "load global"
+  }
+]

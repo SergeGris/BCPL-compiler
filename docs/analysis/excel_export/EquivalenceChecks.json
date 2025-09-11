@@ -1,0 +1,22 @@
+[
+  {
+    "lemma": "OCODE.LP 3 == CINT.LPn 3",
+    "holds": "True",
+    "explanation": "Loaded value identical (top vs A)"
+  },
+  {
+    "lemma": "OCODE.LG 7 == CINT.LG 7",
+    "holds": "True",
+    "explanation": "Loaded value identical (top vs A)"
+  },
+  {
+    "lemma": "INT.L(P,3);X8 == CINT.LP3;ADD",
+    "holds": "True",
+    "explanation": "A/B accumulator semantics match"
+  },
+  {
+    "lemma": "MINT.LOAD_LOCAL 2;LOAD_LOCAL 3;ADD == CINT.LP2;LP3;ADD",
+    "holds": "True",
+    "explanation": "Final value equality"
+  }
+]

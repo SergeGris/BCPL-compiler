@@ -1,0 +1,74 @@
+[
+  {
+    "mnemonic": "L",
+    "operands": "addr(P/G/I)",
+    "effect": "B:=A; A:=Mem[EA]",
+    "reads": "A,B,P,G,Mem",
+    "writes": "A,B",
+    "mem_access": "EA read",
+    "description": "Load via P/G/I"
+  },
+  {
+    "mnemonic": "S",
+    "operands": "addr(P/G/I)",
+    "effect": "Mem[EA]:=A",
+    "reads": "A,EA",
+    "writes": "Mem",
+    "mem_access": "EA write",
+    "description": "Store via P/G/I"
+  },
+  {
+    "mnemonic": "A",
+    "operands": "addr(P/G/I)",
+    "effect": "A:=A+Mem[EA]",
+    "reads": "A,EA",
+    "writes": "A",
+    "mem_access": "EA read",
+    "description": "Add from EA"
+  },
+  {
+    "mnemonic": "J",
+    "operands": "addr(P/G/I)",
+    "effect": "PC:=EA",
+    "reads": "PC",
+    "writes": "PC",
+    "mem_access": "Jump",
+    "description": null
+  },
+  {
+    "mnemonic": "T",
+    "operands": "addr(P/G/I)",
+    "effect": "if A!=0 PC:=EA",
+    "reads": "A,PC",
+    "writes": "PC",
+    "mem_access": "Jump if true",
+    "description": null
+  },
+  {
+    "mnemonic": "F",
+    "operands": "addr(P/G/I)",
+    "effect": "if A==0 PC:=EA",
+    "reads": "A,PC",
+    "writes": "PC",
+    "mem_access": "Jump if false",
+    "description": null
+  },
+  {
+    "mnemonic": "K",
+    "operands": "frame,entry(A)",
+    "effect": "call; save ret/oldP",
+    "reads": "A,P,PC",
+    "writes": "P,PC",
+    "mem_access": "Call with new frame",
+    "description": null
+  },
+  {
+    "mnemonic": "X",
+    "operands": "code",
+    "effect": "auxiliary op",
+    "reads": "A,B,P,PC,Mem",
+    "writes": "varies",
+    "mem_access": "X1..X25",
+    "description": null
+  }
+]

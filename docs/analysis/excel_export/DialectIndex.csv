@@ -1,0 +1,7 @@
+"dialect","what","primary_doc","source_url"
+"OCODE","BCPL compiler IL (front/back-end boundary)","BCPL manual ch.8","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+"INTCODE","Bootstrap interpretive machine","Richards 1975 memo","https://www.softwarepreservation.org/projects/BCPL/cambridge/Richards-Intcode_for_BCPL-1975.pdf"
+"CINTCODE","Production VM bytecode (32/64-bit)","BCPL manual ch.9; PTCSLDS slides","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+"MINTCODE","MCPL interpretive VM","MCPL TR-431","https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+"MIAL","MCPL native assembly-like IR","MCPL TR-431 tools","https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+"SIAL","BCPL native backend IR","BCPL manual ch.11","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"

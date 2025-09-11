@@ -1,0 +1,156 @@
+[
+  {
+    "category": "meta",
+    "mnemonic": "REGS",
+    "operands": "Registers: A,B,C,P,G; 64-bit MW note",
+    "effect": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "reads": null,
+    "writes": null,
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "load",
+    "mnemonic": "LPn",
+    "operands": "n: small",
+    "effect": "A:=P[n]; B:=oldA",
+    "reads": "P[n],A",
+    "writes": "A,B",
+    "mem_access": "read P[n]",
+    "description": "Load local",
+    "source_url": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+  },
+  {
+    "category": "store",
+    "mnemonic": "SPn",
+    "operands": "n: small",
+    "effect": "A,P[n]",
+    "reads": "P[n]",
+    "writes": "write",
+    "mem_access": "Store local",
+    "description": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "source_url": null
+  },
+  {
+    "category": "load",
+    "mnemonic": "LG",
+    "operands": "g: idx (8/16-bit forms)",
+    "effect": "A:=G[g]; B:=oldA",
+    "reads": "G[g]",
+    "writes": "A,B",
+    "mem_access": "read G[g]",
+    "description": "Load global",
+    "source_url": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+  },
+  {
+    "category": "store",
+    "mnemonic": "SG",
+    "operands": "g: idx (8/16-bit forms)",
+    "effect": "A,G[g]",
+    "reads": "G[g]",
+    "writes": "write",
+    "mem_access": "Store global",
+    "description": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "source_url": null
+  },
+  {
+    "category": "arith",
+    "mnemonic": "ADD",
+    "operands": "A:=B+A",
+    "effect": "A,B",
+    "reads": "A",
+    "writes": "Add",
+    "mem_access": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "arith",
+    "mnemonic": "SUB",
+    "operands": "A:=B-A",
+    "effect": "A,B",
+    "reads": "A",
+    "writes": "Sub",
+    "mem_access": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "arith",
+    "mnemonic": "MUL",
+    "operands": "A:=B*A",
+    "effect": "A,B",
+    "reads": "A",
+    "writes": "Mul",
+    "mem_access": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "branch",
+    "mnemonic": "JEQ0",
+    "operands": "t: rel/abs",
+    "effect": "if A==0 PC:=t",
+    "reads": "A,PC",
+    "writes": "PC",
+    "mem_access": "Branch EQ0",
+    "description": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "source_url": null
+  },
+  {
+    "category": "branch",
+    "mnemonic": "JNE0",
+    "operands": "t: rel/abs",
+    "effect": "if A!=0 PC:=t",
+    "reads": "A,PC",
+    "writes": "PC",
+    "mem_access": "Branch NE0",
+    "description": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "source_url": null
+  },
+  {
+    "category": "jump",
+    "mnemonic": "J",
+    "operands": "t: rel/abs",
+    "effect": "PC:=t",
+    "reads": "PC",
+    "writes": "PC",
+    "mem_access": "Jump",
+    "description": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "source_url": null
+  },
+  {
+    "category": "call",
+    "mnemonic": "Kx/KbG",
+    "operands": "via global",
+    "effect": "call; set frame",
+    "reads": "A,P,PC",
+    "writes": "P,PC",
+    "mem_access": "Call",
+    "description": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "source_url": null
+  },
+  {
+    "category": "return",
+    "mnemonic": "RTN",
+    "operands": "halt/return",
+    "effect": "P,PC,A",
+    "reads": "P,PC",
+    "writes": "Return",
+    "mem_access": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "indirect",
+    "mnemonic": "PBYT/XPBYT/ST/STn/STPn/S0G*",
+    "operands": "family",
+    "effect": "indirect writes",
+    "reads": "Indirect store family",
+    "writes": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  }
+]

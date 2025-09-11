@@ -1,0 +1,102 @@
+[
+  {
+    "mnemonic": "X1",
+    "description": "A:=Mem[A]"
+  },
+  {
+    "mnemonic": "X2",
+    "description": "A:=-A"
+  },
+  {
+    "mnemonic": "X3",
+    "description": "A:=NOT A"
+  },
+  {
+    "mnemonic": "X4",
+    "description": "Return (PC:=Mem[P+1]; P:=Mem[P])"
+  },
+  {
+    "mnemonic": "X5",
+    "description": "A:=B*A"
+  },
+  {
+    "mnemonic": "X6",
+    "description": "A:=B/A"
+  },
+  {
+    "mnemonic": "X7",
+    "description": "A:=B REM A"
+  },
+  {
+    "mnemonic": "X8",
+    "description": "A:=B+A"
+  },
+  {
+    "mnemonic": "X9",
+    "description": "A:=B-A"
+  },
+  {
+    "mnemonic": "X10",
+    "description": "A:=(B==A)"
+  },
+  {
+    "mnemonic": "X11",
+    "description": "A:=(B!=A)"
+  },
+  {
+    "mnemonic": "X12",
+    "description": "A:=(B<A)"
+  },
+  {
+    "mnemonic": "X13",
+    "description": "A:=(B>=A)"
+  },
+  {
+    "mnemonic": "X14",
+    "description": "A:=(B>A)"
+  },
+  {
+    "mnemonic": "X15",
+    "description": "A:=(B<=A)"
+  },
+  {
+    "mnemonic": "X16",
+    "description": "A:=B<<A"
+  },
+  {
+    "mnemonic": "X17",
+    "description": "A:=B>>A (logical)"
+  },
+  {
+    "mnemonic": "X18",
+    "description": "A:=B AND A"
+  },
+  {
+    "mnemonic": "X19",
+    "description": "A:=B OR A"
+  },
+  {
+    "mnemonic": "X20",
+    "description": "A:=B XOR A"
+  },
+  {
+    "mnemonic": "X21",
+    "description": "A:=~(B XOR A)"
+  },
+  {
+    "mnemonic": "X22",
+    "description": "FINISH (halt)"
+  },
+  {
+    "mnemonic": "X23",
+    "description": "switch on A via table at C"
+  },
+  {
+    "mnemonic": "X24",
+    "description": "implementation-dependent ops"
+  },
+  {
+    "mnemonic": "X25",
+    "description": "implementation-dependent I/O"
+  }
+]

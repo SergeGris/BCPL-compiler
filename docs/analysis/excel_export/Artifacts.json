@@ -1,0 +1,122 @@
+[
+  {
+    "name": "BCPL",
+    "type": "Language + compiler",
+    "first_year": "1967",
+    "milestones": "1967 first impl; 1979 book; 2013 32/64-bit CINTCODE; 2014 FP; 2018 FLT; 2021 pattern matching; 2025 manual rev.",
+    "one_line_features": "Typeless word language, global vector linking, portable OCODE back-end split",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/BCPL.html"
+  },
+  {
+    "name": "Cintsys",
+    "type": "BCPL system on VM",
+    "first_year": "2000",
+    "milestones": "Consolidated with modern BCPL distro; debugger/tally/raster tools",
+    "one_line_features": "Single-threaded BCPL-on-CINTCODE environment (CLI, libs, debugger)",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+  },
+  {
+    "name": "CINTCODE",
+    "type": "VM/bytecode",
+    "first_year": "1980",
+    "milestones": "Early 1980s byte VM; 1996/97 slides; 2013 official 32/64-bit; MW semantics (64-bit)",
+    "one_line_features": "Dense bytecode, A/B accumulators, P frame, global vector; fast interpreter",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/ptcslds.pdf"
+  },
+  {
+    "name": "SIAL",
+    "type": "Native backend IR",
+    "first_year": "2014",
+    "milestones": "2014 FP ops; native path in BCPL manual ch.11",
+    "one_line_features": "Intermediate assembly for native codegen; pairs with BCPL compiler",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+  },
+  {
+    "name": "MC (dyn codegen)",
+    "type": "Runtime native emitter",
+    "first_year": "2008",
+    "milestones": "i386 emitter; significant speedups in examples",
+    "one_line_features": "JIT-like machine-independent code emission",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/"
+  },
+  {
+    "name": "MCPL",
+    "type": "Language + toolchain",
+    "first_year": "1997",
+    "milestones": "TR-431 1997; 2007 PDF; MIAL native path; Mintcode interpreter",
+    "one_line_features": "Typeless BCPL descendant with pattern matching & exceptions",
+    "primary_url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+  },
+  {
+    "name": "Mintcode",
+    "type": "MCPL VM",
+    "first_year": "1997",
+    "milestones": "Interpreter + commands (MBOOT/MLIB/MCLI) documented in TR-431",
+    "one_line_features": "Interpretive target for MCPL; pattern/exception support at language level",
+    "primary_url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+  },
+  {
+    "name": "MIAL",
+    "type": "MCPL native IR",
+    "first_year": "1997",
+    "milestones": "mcpl2mial; mial-386.b path to GNU as",
+    "one_line_features": "Assembly-like IR bridging MCPL to real assemblers",
+    "primary_url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+  },
+  {
+    "name": "TRIPOS",
+    "type": "Portable OS",
+    "first_year": "1977",
+    "milestones": "1977 start; 68000 Bath port; influenced AmigaDOS 1.x",
+    "one_line_features": "Pre-emptive, message-passing, largely in BCPL",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/Cintpos.html"
+  },
+  {
+    "name": "Cintpos",
+    "type": "TRIPOS on CINTCODE",
+    "first_year": "2002",
+    "milestones": "Demo TRIPOS hosted on CINTCODE; 2002 manual",
+    "one_line_features": "Portable TRIPOS environment running atop CINTCODE VM",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/cintposman.pdf"
+  },
+  {
+    "name": "OCODE",
+    "type": "BCPL compiler IL",
+    "first_year": "1971",
+    "milestones": "1971 SPE paper; PIC change 1980 (LF replaces ITEML)",
+    "one_line_features": "Human-readable stack IL; stable FE/BE boundary",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+  },
+  {
+    "name": "INTCODE",
+    "type": "Bootstrap IL",
+    "first_year": "1975",
+    "milestones": "1973 bootstrapping paper; 1975 memo with X1..X25",
+    "one_line_features": "Tiny interpretive machine for easy ports",
+    "primary_url": "https://www.softwarepreservation.org/projects/BCPL/cambridge/Richards-Intcode_for_BCPL-1975.pdf"
+  },
+  {
+    "name": "BCPLCTSS",
+    "type": "Historic BCPL distro",
+    "first_year": "1968",
+    "milestones": "CTSS IBM 7094 compiler; modified variant for modern CINTCODE",
+    "one_line_features": "Historic compiler + compatibility build",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/BCPLCTSS.html"
+  },
+  {
+    "name": "VSPL",
+    "type": "Didactic language",
+    "first_year": "2003",
+    "milestones": "BCPL implementation; multi-language study",
+    "one_line_features": "Very Simple Programming Language for teaching",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/VSPL.html"
+  },
+  {
+    "name": "MUS/Musprogs",
+    "type": "Music DSL/tools",
+    "first_year": "2008",
+    "milestones": "Musprogs page 2008; DSP + timing in BCPL",
+    "one_line_features": "Score language + tools for accompaniment research",
+    "primary_url": "https://www.cl.cam.ac.uk/~mr10/Musprogs.html"
+  }
+]

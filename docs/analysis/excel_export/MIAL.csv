@@ -1,0 +1,7 @@
+"category","mnemonic","operands","effect","reads","writes","mem_access","description","source_url"
+"move","MOV dst,src","regs/mem","regs/mem","Move","https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+"load","LD r,[addr]","mem","reg","read","Load from memory","https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+"store","ST [addr],r","reg","mem","write","Store to memory","https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+"branch","BR cc,label","flags/regs","PC","Conditional branch","https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+"call","CALL entry","regs,PC","PC,stack","Call","https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+"return","RET","PC,stack","PC,stack","Return","https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"

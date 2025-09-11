@@ -1,0 +1,26 @@
+[
+  {
+    "key": "Title",
+    "value": "PCPL Unified Audit Workbook"
+  },
+  {
+    "key": "Generated",
+    "value": "2025-09-11T17:33:32Z"
+  },
+  {
+    "key": "Purpose",
+    "value": "Unify BCPL/MCPL ecosystems: languages, IRs/VMs, OS layer; provide instruction ledgers, mappings, and provenance"
+  },
+  {
+    "key": "Sheets",
+    "value": "README, Artifacts, DialectIndex, OCODE, INTCODE_core, INTCODE_aux, CINTCODE, MINTCODE, MIAL, SIAL, MappingRules, EquivalenceChecks, URL_Audit, Coverage"
+  },
+  {
+    "key": "Assumptions",
+    "value": "Typeless word model; truth: 0=false, nonzero=true; 64-bit MW noted; frame base P; locals at P+n"
+  },
+  {
+    "key": "Caveats",
+    "value": "Mintcode/MIAL/SIAL per-op mnemonics not fully enumerated publicly; represented as semantic families tied to manuals"
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "name": "Richards home",
+    "kind": "site",
+    "url": "https://www.cl.cam.ac.uk/~mr10/",
+    "what": "Landing for all packages/manuals",
+    "used_by_sheets": "Artifacts,DialectIndex,Audit"
+  },
+  {
+    "name": "BCPL manual (2025)",
+    "kind": "manual",
+    "url": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf",
+    "what": "OCODE,CINTCODE,SIAL,modern features",
+    "used_by_sheets": "OCODE,CINTCODE,SIAL,Artifacts,DialectIndex"
+  },
+  {
+    "name": "BCPL distro",
+    "kind": "tarball",
+    "url": "https://www.cl.cam.ac.uk/~mr10/bcpl.tgz",
+    "what": "Cintsys/Cintcode system",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "MCPL distro",
+    "kind": "tarball",
+    "url": "https://www.cl.cam.ac.uk/~mr10/mcpl.tgz",
+    "what": "MCPL tools + Mintcode",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "Cintpos distro",
+    "kind": "tarball",
+    "url": "https://www.cl.cam.ac.uk/~mr10/cintpos.tgz",
+    "what": "TRIPOS on CINTCODE",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "BCPL page",
+    "kind": "page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/BCPL.html",
+    "what": "Overview + tree",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "MCPL page",
+    "kind": "page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/MCPL.html",
+    "what": "Overview",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "Cintpos page",
+    "kind": "page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/Cintpos.html",
+    "what": "Overview + history",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "BCPLCTSS page",
+    "kind": "page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/BCPLCTSS.html",
+    "what": "1968 CTSS sources",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "BCPLCTSS archive",
+    "kind": "tarball",
+    "url": "https://www.cl.cam.ac.uk/~mr10/bcplctss.tgz",
+    "what": "CTSS compiler + modern build",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "PTCSLDS slides",
+    "kind": "slides",
+    "url": "https://www.cl.cam.ac.uk/~mr10/ptcslds.pdf",
+    "what": "VM design & density",
+    "used_by_sheets": "CINTCODE"
+  },
+  {
+    "name": "BCPL Raspberry Pi guide",
+    "kind": "doc",
+    "url": "https://www.cl.cam.ac.uk/~mr10/bcpl4raspi.pdf",
+    "what": "Introductory guide",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "Publications tarball",
+    "kind": "tarball",
+    "url": "https://www.cl.cam.ac.uk/~mr10/publications.tgz",
+    "what": "Papers bundle",
+    "used_by_sheets": "Audit"
+  },
+  {
+    "name": "Archive tarball",
+    "kind": "tarball",
+    "url": "https://www.cl.cam.ac.uk/~mr10/archive.tgz",
+    "what": "Historic archive bundle",
+    "used_by_sheets": "Audit"
+  },
+  {
+    "name": "MCPL manual TR-431",
+    "kind": "techreport",
+    "url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "what": "MCPL, Mintcode, MIAL",
+    "used_by_sheets": "MINTCODE,MIAL,Artifacts,DialectIndex"
+  },
+  {
+    "name": "How BCPL evolved from CPL",
+    "kind": "paper",
+    "url": "https://www.cl.cam.ac.uk/~mr10/cpl2bcpl.pdf",
+    "what": "History",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "SPG BCPL hub",
+    "kind": "site",
+    "url": "https://www.softwarepreservation.org/projects/BCPL",
+    "what": "Curated history & links",
+    "used_by_sheets": "Audit"
+  },
+  {
+    "name": "Bootstrapping BCPL (1973)",
+    "kind": "paper",
+    "url": "https://www.softwarepreservation.org/projects/BCPL/cambridge/Richards-Bootstrapping_BCPL-1973.pdf",
+    "what": "INTCODE bootstrapping",
+    "used_by_sheets": "INTCODE"
+  },
+  {
+    "name": "INTCODE for BCPL (1975)",
+    "kind": "memo",
+    "url": "https://www.softwarepreservation.org/projects/BCPL/cambridge/Richards-Intcode_for_BCPL-1975.pdf",
+    "what": "INTCODE spec",
+    "used_by_sheets": "INTCODE,DialectIndex"
+  },
+  {
+    "name": "Portability of the BCPL compiler (1971)",
+    "kind": "paper",
+    "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/spe.4380010204",
+    "what": "OCODE canonical paper",
+    "used_by_sheets": "OCODE"
+  },
+  {
+    "name": "BCPL: The Language and its Compiler (1979)",
+    "kind": "book",
+    "url": "https://archive.org/details/richards1979bcpl",
+    "what": "Canonical book",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "BCPL mirror",
+    "kind": "repo",
+    "url": "https://github.com/8l/bcpl",
+    "what": "Unofficial mirror",
+    "used_by_sheets": "Audit"
+  },
+  {
+    "name": "TRIPOS sources mirror",
+    "kind": "repo",
+    "url": "https://github.com/borb/tripos",
+    "what": "Historical code",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "Old BCPL manual (2003)",
+    "kind": "manual",
+    "url": "https://www.cl.cam.ac.uk/~mr10/oldbcplman.pdf",
+    "what": "Prior edition",
+    "used_by_sheets": "Audit"
+  },
+  {
+    "name": "Old Cintpos manual (2002)",
+    "kind": "manual",
+    "url": "https://www.cl.cam.ac.uk/~mr10/cintposman.pdf",
+    "what": "Cintpos doc",
+    "used_by_sheets": "Cintpos"
+  },
+  {
+    "name": "VSPL page",
+    "kind": "page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/VSPL.html",
+    "what": "Teaching language",
+    "used_by_sheets": "Artifacts"
+  },
+  {
+    "name": "Musprogs page",
+    "kind": "page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/Musprogs.html",
+    "what": "Music programs",
+    "used_by_sheets": "Artifacts"
+  }
+]

@@ -1,0 +1,8 @@
+"category","mnemonic","operands","effect","reads","writes","mem_access","description","source_url"
+"load","LD r,addr","mem","reg","read","Load to register","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+"store","ST addr,r","reg","mem","write","Store register to memory","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+"arith","ADD/SUB/MUL/DIV r1,r2","regs","reg","Integer arithmetic","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+"fp","FADD/FSUB/FMUL/FDIV r1,r2","fp regs","fp regs","Floating-point arithmetic (2014+)","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+"branch","BR cc,label","flags/regs","PC","Conditional branch","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+"call","CALL entry","regs,PC","PC,stack","Call","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+"return","RET","PC,stack","PC,stack","Return","https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"

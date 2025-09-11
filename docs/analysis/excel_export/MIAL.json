@@ -1,0 +1,68 @@
+[
+  {
+    "category": "move",
+    "mnemonic": "MOV dst,src",
+    "operands": "regs/mem",
+    "effect": "regs/mem",
+    "reads": "Move",
+    "writes": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "load",
+    "mnemonic": "LD r,[addr]",
+    "operands": "mem",
+    "effect": "reg",
+    "reads": "read",
+    "writes": "Load from memory",
+    "mem_access": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "store",
+    "mnemonic": "ST [addr],r",
+    "operands": "reg",
+    "effect": "mem",
+    "reads": "write",
+    "writes": "Store to memory",
+    "mem_access": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "branch",
+    "mnemonic": "BR cc,label",
+    "operands": "flags/regs",
+    "effect": "PC",
+    "reads": "Conditional branch",
+    "writes": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "call",
+    "mnemonic": "CALL entry",
+    "operands": "regs,PC",
+    "effect": "PC,stack",
+    "reads": "Call",
+    "writes": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  },
+  {
+    "category": "return",
+    "mnemonic": "RET",
+    "operands": "PC,stack",
+    "effect": "PC,stack",
+    "reads": "Return",
+    "writes": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf",
+    "mem_access": null,
+    "description": null,
+    "source_url": null
+  }
+]
