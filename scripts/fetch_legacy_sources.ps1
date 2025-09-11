@@ -11,12 +11,8 @@ $items = @()
 if ($ConfigJson -and (Test-Path $ConfigJson)) {
   $items = Get-Content $ConfigJson | ConvertFrom-Json
 } else {
-  # Placeholder entries; update with authoritative URLs
-  $items = @(
-    @{ name = 'bcpl-reference'; url = 'https://example.invalid/bcpl.zip' },
-    @{ name = 'mcpl-reference'; url = 'https://example.invalid/mcpl.zip' },
-    @{ name = 'cintcode-reference'; url = 'https://example.invalid/cintcode.zip' }
-  )
+  Write-Warning "No config JSON provided. Provide a sources JSON via -ConfigJson. See docs/archives.sources.json.sample"
+  exit 0
 }
 
 foreach ($it in $items) {
@@ -51,4 +47,3 @@ foreach ($it in $items) {
 }
 
 Write-Host "Done. Sources placed under $OutDir"
-

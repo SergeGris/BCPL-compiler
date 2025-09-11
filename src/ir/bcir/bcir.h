@@ -10,10 +10,16 @@ extern "C" {
 typedef enum {
   BCIR_OP_CONST,
   BCIR_OP_ADD,
+  BCIR_OP_SUB,
   BCIR_OP_MUL,
   BCIR_OP_EQ,
+  BCIR_OP_NE,
   BCIR_OP_LT,
   BCIR_OP_GT,
+  BCIR_OP_LE,
+  BCIR_OP_GE,
+  BCIR_OP_LAND,
+  BCIR_OP_LOR,
   BCIR_OP_LABEL,
   BCIR_OP_JUMP,
   BCIR_OP_JCOND
@@ -38,4 +44,3 @@ int bcir_to_ocode_stream(const bcir_prog* p, void* out /* FILE* */);
 #ifdef __cplusplus
 }
 #endif
-

@@ -1,0 +1,7 @@
+[
+  { "name": "bcpl-reference", "url": "https://example.org/path/to/bcpl.zip" },
+  { "name": "mcpl-reference", "url": "https://example.org/path/to/mcpl.zip" },
+  { "name": "cintcode-reference", "url": "https://example.org/path/to/cintcode.zip" },
+  { "name": "mintcode-reference", "url": "https://example.org/path/to/mintcode.zip" }
+]
+

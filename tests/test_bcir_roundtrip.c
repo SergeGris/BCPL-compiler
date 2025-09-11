@@ -20,8 +20,8 @@ static size_t slurp(FILE* f, char* buf, size_t cap) {
 }
 
 int main(void) {
-    // OCODE: LN 2, LN 3, PLUS
-    const char* sample = "42 2\n42 3\n14\n";
+    // OCODE: LN 2, LN 3, PLUS, LN 5, MINUS, NE
+    const char* sample = "42 2\n42 3\n14\n42 5\n15\n21\n";
     FILE* f = make_tmp_with(sample);
     ocode_reader* r = ocode_reader_create(f);
     assert(r);
@@ -39,8 +39,10 @@ int main(void) {
     char buf[256] = {0};
     size_t n = slurp(out, buf, sizeof(buf)-1);
     assert(n > 0);
-    // Expect at least the ADD opcode '14' to be present
-    assert(strstr(buf, "14") != NULL);
+    // Expect some of the mapped opcodes to be present
+    assert(strstr(buf, "14") != NULL); // add
+    assert(strstr(buf, "15") != NULL); // sub
+    assert(strstr(buf, "21") != NULL); // ne
 
     bcir_destroy(p);
     ocode_reader_destroy(r);
@@ -48,4 +50,3 @@ int main(void) {
     fclose(out);
     return 0;
 }
-

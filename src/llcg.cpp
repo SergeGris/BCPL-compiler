@@ -243,6 +243,18 @@ int main(void) {
           if (a && b) push(LLVMBuildZExt(builder, LLVMBuildICmp(builder, LLVMIntSGT, a, b, "cmptmp"), LLVMInt32Type(), "ext"));
           break;
         }
+        case S_LE: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildZExt(builder, LLVMBuildICmp(builder, LLVMIntSLE, a, b, "cmptmp"), LLVMInt32Type(), "ext"));
+          break;
+        }
+        case S_GE: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildZExt(builder, LLVMBuildICmp(builder, LLVMIntSGE, a, b, "cmptmp"), LLVMInt32Type(), "ext"));
+          break;
+        }
         case S_JUMP: {
           int tgt = (inst.arg_count > 0) ? inst.args[0] : -1;
           if (tgt >= 0) {
