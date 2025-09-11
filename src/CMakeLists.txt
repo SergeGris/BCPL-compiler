@@ -162,6 +162,24 @@ add_library(ocode_reader STATIC
 target_include_directories(ocode_reader PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 apply_tooling_flags(ocode_reader)
 
+add_library(intcode_reader STATIC
+    ir/intcode/reader.c
+)
+target_include_directories(intcode_reader PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+apply_tooling_flags(intcode_reader)
+
+add_library(cintcode_reader STATIC
+    ir/cintcode/reader.c
+)
+target_include_directories(cintcode_reader PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+apply_tooling_flags(cintcode_reader)
+
+add_library(mintcode_reader STATIC
+    ir/mintcode/reader.c
+)
+target_include_directories(mintcode_reader PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+apply_tooling_flags(mintcode_reader)
+
 # =============================================================================
 # BCPL CODE GENERATOR
 # =============================================================================

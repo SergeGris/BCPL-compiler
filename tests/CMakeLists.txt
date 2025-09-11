@@ -39,6 +39,9 @@ set(TEST_SOURCES
     test_architecture.c
     test_assembly_elimination.c
     test_ocode_reader.c
+    test_intcode_reader.c
+    test_cintcode_reader.c
+    test_mintcode_reader.c
     test_memory.c          # Vector allocation and refcount tests
     test_memory_safety.c
     test_performance.c
@@ -53,7 +56,7 @@ target_include_directories(bcpl_tests PRIVATE
     ${CMAKE_SOURCE_DIR}/src/runtime
 )
 
-target_link_libraries(bcpl_tests PRIVATE bcpl_runtime ocode_reader)
+target_link_libraries(bcpl_tests PRIVATE bcpl_runtime ocode_reader intcode_reader cintcode_reader mintcode_reader)
 
 target_compile_definitions(bcpl_tests PRIVATE
     BCPL_TEST_BUILD=1
