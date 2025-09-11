@@ -23,6 +23,7 @@ scripts have been moved into `archive/scripts/`.
 | `validate_build.sh` | Build and repository validation checks. |
 | `validate_modernization.sh` | Validate modernization progress. |
 | `verify_builds.sh` | Check architecture of produced binaries. |
+| `repo_audit.ps1` | Emit JSON summary of repository composition and duplicates. |
 
 Scripts moved to `archive/scripts/` are kept for reference and are no longer
 used by the current build system.
