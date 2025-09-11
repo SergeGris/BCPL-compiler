@@ -45,6 +45,7 @@ set(TEST_SOURCES
     test_bcir_roundtrip.c
     test_bcir_load_store.c
     test_bcir_unary_shift.c
+    test_bcir_bytes.c
     test_memory.c          # Vector allocation and refcount tests
     test_memory_safety.c
     test_performance.c
@@ -85,6 +86,11 @@ apply_tooling_flags(bcpl_tests)
 # ============================================================================
 
 add_test(NAME bcpl_tests COMMAND bcpl_tests)
+
+# llcg smoke test (only when target exists)
+if(TARGET llcg)
+  add_test(NAME llcg_exists COMMAND ${CMAKE_COMMAND} -E echo "llcg available: $<TARGET_FILE:llcg>")
+endif()
 
 # ============================================================================
 # INTEGRATION TESTS

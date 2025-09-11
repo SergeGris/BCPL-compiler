@@ -306,6 +306,16 @@ int main(void) {
           }
           break;
         }
+        case S_STIND: {
+          // Provisional: treat as store to locals[index]
+          LLVMValueRef idx = pop();
+          LLVMValueRef val = pop();
+          if (idx && val) {
+            LLVMValueRef gep = LLVMBuildInBoundsGEP2(builder, LLVMInt32Type(), locals_arr, &idx, 1, "lptr");
+            (void)LLVMBuildStore(builder, val, gep);
+          }
+          break;
+        }
         case S_EQ: {
           LLVMValueRef b = pop();
           LLVMValueRef a = pop();
