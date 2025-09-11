@@ -11,8 +11,14 @@ $items = @()
 if ($ConfigJson -and (Test-Path $ConfigJson)) {
   $items = Get-Content $ConfigJson | ConvertFrom-Json
 } else {
-  Write-Warning "No config JSON provided. Provide a sources JSON via -ConfigJson. See docs/archives.sources.json.sample"
-  exit 0
+  $defaultCfg = "docs/archives.sources.json"
+  if (Test-Path $defaultCfg) {
+    Write-Host "Using default config: $defaultCfg"
+    $items = Get-Content $defaultCfg | ConvertFrom-Json
+  } else {
+    Write-Warning "No config JSON provided. Provide a sources JSON via -ConfigJson. See docs/archives.sources.json.sample"
+    exit 0
+  }
 }
 
 foreach ($it in $items) {

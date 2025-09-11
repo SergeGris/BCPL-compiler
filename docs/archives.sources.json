@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Richards home",
+    "url": "https://www.cl.cam.ac.uk/~mr10/"
+  },
+  {
+    "name": "BCPL manual (2025)",
+    "url": "https://www.cl.cam.ac.uk/~mr10/bcplman.pdf"
+  },
+  {
+    "name": "BCPL distro",
+    "url": "https://www.cl.cam.ac.uk/~mr10/bcpl.tgz"
+  },
+  {
+    "name": "MCPL distro",
+    "url": "https://www.cl.cam.ac.uk/~mr10/mcpl.tgz"
+  },
+  {
+    "name": "Cintpos distro",
+    "url": "https://www.cl.cam.ac.uk/~mr10/cintpos.tgz"
+  },
+  {
+    "name": "BCPL page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/BCPL.html"
+  },
+  {
+    "name": "MCPL page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/MCPL.html"
+  },
+  {
+    "name": "Cintpos page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/Cintpos.html"
+  },
+  {
+    "name": "BCPLCTSS page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/BCPLCTSS.html"
+  },
+  {
+    "name": "BCPLCTSS archive",
+    "url": "https://www.cl.cam.ac.uk/~mr10/bcplctss.tgz"
+  },
+  {
+    "name": "PTCSLDS slides",
+    "url": "https://www.cl.cam.ac.uk/~mr10/ptcslds.pdf"
+  },
+  {
+    "name": "BCPL Raspberry Pi guide",
+    "url": "https://www.cl.cam.ac.uk/~mr10/bcpl4raspi.pdf"
+  },
+  {
+    "name": "Publications tarball",
+    "url": "https://www.cl.cam.ac.uk/~mr10/publications.tgz"
+  },
+  {
+    "name": "Archive tarball",
+    "url": "https://www.cl.cam.ac.uk/~mr10/archive.tgz"
+  },
+  {
+    "name": "MCPL manual TR-431",
+    "url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-431.pdf"
+  },
+  {
+    "name": "How BCPL evolved from CPL",
+    "url": "https://www.cl.cam.ac.uk/~mr10/cpl2bcpl.pdf"
+  },
+  {
+    "name": "SPG BCPL hub",
+    "url": "https://www.softwarepreservation.org/projects/BCPL"
+  },
+  {
+    "name": "Bootstrapping BCPL (1973)",
+    "url": "https://www.softwarepreservation.org/projects/BCPL/cambridge/Richards-Bootstrapping_BCPL-1973.pdf"
+  },
+  {
+    "name": "INTCODE for BCPL (1975)",
+    "url": "https://www.softwarepreservation.org/projects/BCPL/cambridge/Richards-Intcode_for_BCPL-1975.pdf"
+  },
+  {
+    "name": "Portability of the BCPL compiler (1971)",
+    "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1002/spe.4380010204"
+  },
+  {
+    "name": "BCPL: The Language and its Compiler (1979)",
+    "url": "https://archive.org/details/richards1979bcpl"
+  },
+  {
+    "name": "BCPL mirror",
+    "url": "https://github.com/8l/bcpl"
+  },
+  {
+    "name": "TRIPOS sources mirror",
+    "url": "https://github.com/borb/tripos"
+  },
+  {
+    "name": "Old BCPL manual (2003)",
+    "url": "https://www.cl.cam.ac.uk/~mr10/oldbcplman.pdf"
+  },
+  {
+    "name": "Old Cintpos manual (2002)",
+    "url": "https://www.cl.cam.ac.uk/~mr10/cintposman.pdf"
+  },
+  {
+    "name": "VSPL page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/VSPL.html"
+  },
+  {
+    "name": "Musprogs page",
+    "url": "https://www.cl.cam.ac.uk/~mr10/Musprogs.html"
+  }
+]

@@ -225,6 +225,31 @@ int main(void) {
           }
           break;
         }
+        case S_LSHIFT: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildShl(builder, a, b, "shltmp"));
+          break;
+        }
+        case S_RSHIFT: {
+          LLVMValueRef b = pop();
+          LLVMValueRef a = pop();
+          if (a && b) push(LLVMBuildAShr(builder, a, b, "shrtmp"));
+          break;
+        }
+        case S_NEG: {
+          LLVMValueRef a = pop();
+          if (a) push(LLVMBuildNeg(builder, a, "negtmp"));
+          break;
+        }
+        case S_NOT: {
+          LLVMValueRef a = pop();
+          if (a) {
+            auto iszero = LLVMBuildICmp(builder, LLVMIntEQ, a, LLVMConstInt(LLVMInt32Type(), 0, 0), "iszero");
+            push(LLVMBuildZExt(builder, iszero, LLVMInt32Type(), "ext"));
+          }
+          break;
+        }
         case S_EQ: {
           LLVMValueRef b = pop();
           LLVMValueRef a = pop();

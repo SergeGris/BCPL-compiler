@@ -20,6 +20,14 @@ typedef enum {
   BCIR_OP_GE,
   BCIR_OP_LAND,
   BCIR_OP_LOR,
+  BCIR_OP_LOAD,   /* generic load (LP/LG/LL mapped by arg0 kind) */
+  BCIR_OP_STORE,  /* generic store (SP/SG/SL mapped by arg0 kind) */
+  BCIR_OP_CALL,   /* function application */
+  BCIR_OP_RETURN, /* return */
+  BCIR_OP_NEG,
+  BCIR_OP_NOT,
+  BCIR_OP_LSHIFT,
+  BCIR_OP_RSHIFT,
   BCIR_OP_LABEL,
   BCIR_OP_JUMP,
   BCIR_OP_JCOND
