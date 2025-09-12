@@ -89,7 +89,16 @@ add_test(NAME bcpl_tests COMMAND bcpl_tests)
 
 # llcg smoke test (only when target exists)
 if(TARGET llcg)
-  add_test(NAME llcg_exists COMMAND ${CMAKE_COMMAND} -E echo "llcg available: $<TARGET_FILE:llcg>")
+  # Create a CMake script to run llcg with pointer sample and assert output contains expected patterns
+  set(LLCG_SMOKE ${CMAKE_CURRENT_BINARY_DIR}/llcg_smoke.cmake)
+  file(WRITE ${LLCG_SMOKE} "\
+set(PROG \"$<TARGET_FILE:llcg>\")\n\
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/in.ocode \"42 1\\n47\\n42 7\\n83\\n42 1\\n47\\n8\\n\")\n\
+execute_process(COMMAND \"${CMAKE_COMMAND}\" -E cat ${CMAKE_CURRENT_BINARY_DIR}/in.ocode COMMAND \"${PROG}\" OUTPUT_VARIABLE IR OUTPUT_STRIP_TRAILING_WHITESPACE)\n\
+string(FIND \"${IR}\" ldat POS)\n\
+if(POS LESS 0)\n  message(FATAL_ERROR \"llcg smoke: expected 'ldat' in IR\")\nendif()\n")
+
+  add_test(NAME llcg_smoke COMMAND ${CMAKE_COMMAND} -P ${LLCG_SMOKE})
 endif()
 
 # ============================================================================

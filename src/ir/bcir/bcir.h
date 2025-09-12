@@ -52,6 +52,8 @@ typedef struct bcir_prog bcir_prog;
 bcir_prog* bcir_create(void);
 void bcir_destroy(bcir_prog* p);
 int  bcir_emit(bcir_prog* p, bcir_inst_t inst);
+size_t bcir_count(const bcir_prog* p);
+int bcir_get(const bcir_prog* p, size_t idx, bcir_inst_t* out);
 
 // Converters for a small subset
 int bcir_from_ocode_stream(bcir_prog* p, void* rdr /* ocode_reader* */);
