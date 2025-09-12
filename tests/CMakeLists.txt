@@ -46,6 +46,8 @@ set(TEST_SOURCES
     test_bcir_load_store.c
     test_bcir_unary_shift.c
     test_bcir_bytes.c
+    test_cintcode_emit.c
+    test_mintcode_emit.c
     test_memory.c          # Vector allocation and refcount tests
     test_memory_safety.c
     test_performance.c
