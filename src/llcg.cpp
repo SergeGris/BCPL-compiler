@@ -52,6 +52,8 @@ extern "C" {
 static LLVMModuleRef module; /**< LLVM module containing generated IR */
 static LLVMBuilderRef builder; /**< LLVM IR builder for instruction generation */
 static LLVMValueRef func; /**< Current function being generated */
+static LLVMValueRef locals_arr; /**< i32* locals base */
+static LLVMValueRef globals_arr; /**< [1024 x i32] * global */
 
 #include <vector>
 #include <unordered_map>
@@ -101,6 +103,15 @@ static void init_module(void) {
   LLVMBasicBlockRef entry = LLVMAppendBasicBlock(func, "entry");
   builder = LLVMCreateBuilder();
   LLVMPositionBuilderAtEnd(builder, entry);
+
+  // Setup locals as i32[1024] on stack
+  LLVMValueRef n = LLVMConstInt(LLVMInt32Type(), 1024, 0);
+  locals_arr = LLVMBuildArrayAlloca(builder, LLVMInt32Type(), n, "locals");
+
+  // Setup globals as module [1024 x i32]
+  LLVMTypeRef gTy = LLVMArrayType(LLVMInt32Type(), 1024);
+  globals_arr = LLVMAddGlobal(module, gTy, "globals");
+  LLVMSetInitializer(globals_arr, LLVMConstNull(gTy));
 }
 
 /**
@@ -178,6 +189,106 @@ int main(void) {
 
       size_t before = vstack.size();
       switch (inst.op) {
+        // Address ops: compute pointers
+        case S_LLP: // parameter pointer → using locals array
+        case S_LLL: {
+          LLVMValueRef idx = pop();
+          if (idx) {
+            LLVMValueRef ptr = LLVMBuildInBoundsGEP2(builder, LLVMInt32Type(), locals_arr, &idx, 1, "aptr");
+            push(ptr);
+          }
+          break;
+        }
+        case S_LLG: {
+          LLVMValueRef idx = pop();
+          if (idx) {
+            LLVMTypeRef gTy = LLVMArrayType(LLVMInt32Type(), 1024);
+            LLVMValueRef zero = LLVMConstInt(LLVMInt32Type(), 0, 0);
+            LLVMValueRef idxs[2] = { zero, idx };
+            LLVMValueRef ptr = LLVMBuildInBoundsGEP2(builder, gTy, globals_arr, idxs, 2, "gptr");
+            push(ptr);
+          }
+          break;
+        }
+        // LOAD_AT and STORE_AT
+        case S_RV: {
+          LLVMValueRef ptr = pop();
+          if (ptr) {
+            LLVMValueRef val = LLVMBuildLoad2(builder, LLVMInt32Type(), ptr, "ldat");
+            push(val);
+          }
+          break;
+        }
+        case S_STIND: {
+          LLVMValueRef ptr = pop();
+          LLVMValueRef val = pop();
+          if (ptr && val) (void)LLVMBuildStore(builder, val, ptr);
+          break;
+        }
+        // Byte ops on pointers
+        case S_GETBYTE: {
+          LLVMValueRef ptr = pop();
+          if (ptr) {
+            LLVMValueRef b = LLVMBuildLoad2(builder, LLVMInt8Type(), LLVMBuildPointerCast(builder, ptr, LLVMPointerType(LLVMInt8Type(), 0), "p8"), "ldb");
+            LLVMValueRef z = LLVMBuildZExt(builder, b, LLVMInt32Type(), "zext");
+            push(z);
+          }
+          break;
+        }
+        case S_PUTBYTE: {
+          LLVMValueRef ptr = pop();
+          LLVMValueRef val = pop();
+          if (ptr && val) {
+            LLVMValueRef t = LLVMBuildTrunc(builder, val, LLVMInt8Type(), "trb");
+            (void)LLVMBuildStore(builder, t, LLVMBuildPointerCast(builder, ptr, LLVMPointerType(LLVMInt8Type(), 0), "p8"));
+          }
+          break;
+        }
+        // Loads/Stores by index with locals/globals arrays
+        case S_LP: // fallthrough
+        case S_LL: {
+          LLVMValueRef idx = pop();
+          if (idx) {
+            LLVMValueRef gep = LLVMBuildInBoundsGEP2(builder, LLVMInt32Type(), locals_arr, &idx, 1, "lptr");
+            LLVMValueRef val = LLVMBuildLoad2(builder, LLVMInt32Type(), gep, "ldl");
+            push(val);
+          }
+          break;
+        }
+        case S_LG: {
+          LLVMValueRef idx = pop();
+          if (idx) {
+            LLVMTypeRef gTy = LLVMArrayType(LLVMInt32Type(), 1024);
+            LLVMValueRef zero = LLVMConstInt(LLVMInt32Type(), 0, 0);
+            LLVMValueRef idxs[2] = { zero, idx };
+            LLVMValueRef gep = LLVMBuildInBoundsGEP2(builder, gTy, globals_arr, idxs, 2, "gptr");
+            LLVMValueRef val = LLVMBuildLoad2(builder, LLVMInt32Type(), gep, "ldg");
+            push(val);
+          }
+          break;
+        }
+        case S_SP: // fallthrough
+        case S_SL: {
+          LLVMValueRef idx = pop();
+          LLVMValueRef val = pop();
+          if (idx && val) {
+            LLVMValueRef gep = LLVMBuildInBoundsGEP2(builder, LLVMInt32Type(), locals_arr, &idx, 1, "lptr");
+            (void)LLVMBuildStore(builder, val, gep);
+          }
+          break;
+        }
+        case S_SG: {
+          LLVMValueRef idx = pop();
+          LLVMValueRef val = pop();
+          if (idx && val) {
+            LLVMTypeRef gTy = LLVMArrayType(LLVMInt32Type(), 1024);
+            LLVMValueRef zero = LLVMConstInt(LLVMInt32Type(), 0, 0);
+            LLVMValueRef idxs[2] = { zero, idx };
+            LLVMValueRef gep = LLVMBuildInBoundsGEP2(builder, gTy, globals_arr, idxs, 2, "gptr");
+            (void)LLVMBuildStore(builder, val, gep);
+          }
+          break;
+        }
         // Loads and stores rely on index/value on stack: for loads, top is index; for stores, stack has (value, index)
         case S_LP: // fallthrough
         case S_LL: {
