@@ -186,6 +186,20 @@ add_library(bcir STATIC
 target_include_directories(bcir PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 apply_tooling_flags(bcir)
 
+add_library(cintcode_convert STATIC
+    ir/convert/cintcode.c
+)
+target_include_directories(cintcode_convert PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(cintcode_convert PUBLIC bcir)
+apply_tooling_flags(cintcode_convert)
+
+add_library(mintcode_convert STATIC
+    ir/convert/mintcode.c
+)
+target_include_directories(mintcode_convert PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(mintcode_convert PUBLIC bcir)
+apply_tooling_flags(mintcode_convert)
+
 # =============================================================================
 # BCPL CODE GENERATOR
 # =============================================================================
