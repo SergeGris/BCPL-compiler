@@ -1,1 +1,0 @@
-/usr/bin/clang -std=c17 -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/test_ocode_64bit.dir/test_ocode_64bit.c.o CMakeFiles/test_ocode_64bit.dir/oc.c.o CMakeFiles/test_ocode_64bit.dir/ocode_64bit.c.o -o test_ocode_64bit_arm64  libbcpl_runtime_arm64.a

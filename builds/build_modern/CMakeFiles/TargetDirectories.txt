@@ -1,9 +1,0 @@
-/Users/eirikr/Documents/GitHub/bcpl-compiler/build_modern/CMakeFiles/bcpl_runtime.dir
-/Users/eirikr/Documents/GitHub/bcpl-compiler/build_modern/CMakeFiles/cg.dir
-/Users/eirikr/Documents/GitHub/bcpl-compiler/build_modern/CMakeFiles/op.dir
-/Users/eirikr/Documents/GitHub/bcpl-compiler/build_modern/CMakeFiles/edit_cache.dir
-/Users/eirikr/Documents/GitHub/bcpl-compiler/build_modern/CMakeFiles/rebuild_cache.dir
-/Users/eirikr/Documents/GitHub/bcpl-compiler/build_modern/CMakeFiles/list_install_components.dir
-/Users/eirikr/Documents/GitHub/bcpl-compiler/build_modern/CMakeFiles/install.dir
-/Users/eirikr/Documents/GitHub/bcpl-compiler/build_modern/CMakeFiles/install/local.dir
-/Users/eirikr/Documents/GitHub/bcpl-compiler/build_modern/CMakeFiles/install/strip.dir
