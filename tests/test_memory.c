@@ -4,7 +4,7 @@
  *
  * These tests validate the behaviour of the modern BCPL runtime's
  * vector allocation and atomic reference counting primitives. A vector is
- * expected to carry metadata describing its size, a magic number for
+ * expected to carry metadata describing its size, an atomic magic number for
  * verification and a thread-safe reference counter governing its lifetime.
  *
  * @ingroup testing
@@ -13,6 +13,13 @@
 #include "bcpl_runtime.h"
 #include <stdatomic.h>
 #include <stdio.h>
+
+#ifdef __linux__
+#include <pthread.h>
+#define HAS_PTHREADS 1
+#else
+#define HAS_PTHREADS 0
+#endif
 
 #define TEST_ASSERT(cond, msg)                                             \
     do {                                                                   \
@@ -36,7 +43,9 @@ static int test_initial_allocation(void) {
     bcpl_vector_t *vec = bcpl_getvec(4);
     TEST_ASSERT(vec != NULL, "allocation returned non-null pointer");
 
-    if (vec->magic == BCPL_VECTOR_MAGIC) {
+    // Use atomic_load for magic field (now atomic for thread safety)
+    bcpl_word_t magic = atomic_load(&vec->magic);
+    if (magic == BCPL_VECTOR_MAGIC) {
         TEST_ASSERT(vec->size == 4, "vector size stored correctly");
         TEST_ASSERT(atomic_load(&vec->refcount) == 1, "initial refcount is one");
     } else {
@@ -55,7 +64,9 @@ static int test_reference_counting(void) {
     bcpl_vector_t *vec = bcpl_getvec(2);
     TEST_ASSERT(vec != NULL, "allocation succeeded");
 
-    if (vec->magic != BCPL_VECTOR_MAGIC) {
+    // Use atomic_load for magic field (now atomic for thread safety)
+    bcpl_word_t magic = atomic_load(&vec->magic);
+    if (magic != BCPL_VECTOR_MAGIC) {
         printf("SKIP: reference counting not available\n");
         bcpl_freevec(vec);
         return 0;
@@ -93,6 +104,83 @@ static int test_zero_allocation(void) {
     return 0;
 }
 
+#if HAS_PTHREADS
+/**
+ * @brief Shared state for concurrent test
+ */
+static bcpl_vector_t *shared_vec = NULL;
+static atomic_int concurrent_errors = 0;
+
+#define CONCURRENT_ITERATIONS 1000
+#define NUM_THREADS 4
+
+/**
+ * @brief Thread function that repeatedly adds and releases references
+ */
+static void *concurrent_addref_freevec(void *arg) {
+    (void)arg;
+    for (int i = 0; i < CONCURRENT_ITERATIONS; i++) {
+        bcpl_addref(shared_vec);
+        bcpl_freevec(shared_vec);
+    }
+    return NULL;
+}
+
+/**
+ * @brief Test concurrent reference counting operations
+ *
+ * This test spawns multiple threads that simultaneously increment and
+ * decrement the reference count. With proper atomic operations on both
+ * magic and refcount fields, this should complete without data races.
+ */
+static int test_concurrent_refcount(void) {
+    // Allocate a vector and add extra references so we don't free mid-test
+    shared_vec = bcpl_getvec(4);
+    TEST_ASSERT(shared_vec != NULL, "concurrent test allocation succeeded");
+
+    bcpl_word_t magic = atomic_load(&shared_vec->magic);
+    if (magic != BCPL_VECTOR_MAGIC) {
+        printf("SKIP: concurrent test requires modern vector format\n");
+        bcpl_freevec(shared_vec);
+        return 0;
+    }
+
+    // Add extra references: NUM_THREADS threads each do ITERATIONS add/free pairs
+    // We need 1 base reference to keep it alive
+    bcpl_word_t initial_refcount = atomic_load(&shared_vec->refcount);
+    TEST_ASSERT(initial_refcount == 1, "initial refcount is 1");
+
+    // Create threads
+    pthread_t threads[NUM_THREADS];
+    for (int i = 0; i < NUM_THREADS; i++) {
+        if (pthread_create(&threads[i], NULL, concurrent_addref_freevec, NULL) != 0) {
+            printf("FAIL: could not create thread %d\n", i);
+            return 1;
+        }
+    }
+
+    // Wait for all threads to complete
+    for (int i = 0; i < NUM_THREADS; i++) {
+        pthread_join(threads[i], NULL);
+    }
+
+    // After all threads complete, refcount should still be 1
+    // (each thread did balanced addref/freevec pairs)
+    bcpl_word_t final_refcount = atomic_load(&shared_vec->refcount);
+    TEST_ASSERT(final_refcount == 1, "refcount stable after concurrent operations");
+
+    // Verify magic is still valid
+    magic = atomic_load(&shared_vec->magic);
+    TEST_ASSERT(magic == BCPL_VECTOR_MAGIC, "magic still valid after concurrent ops");
+
+    // Clean up
+    bcpl_freevec(shared_vec);
+    shared_vec = NULL;
+
+    return 0;
+}
+#endif /* HAS_PTHREADS */
+
 /**
  * @brief Main test harness that runs all memory management tests.
  * @return 0 on success, or 1 if any test fails.
@@ -106,6 +194,12 @@ int run_test_memory(void) {
     result |= test_reference_counting();
     result |= test_free_null();
     result |= test_zero_allocation();
+
+#if HAS_PTHREADS
+    result |= test_concurrent_refcount();
+#else
+    printf("SKIP: concurrent test requires pthreads\n");
+#endif
 
     if (result == 0) {
         printf("All memory tests PASSED\n");

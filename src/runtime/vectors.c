@@ -6,6 +6,7 @@
  */
 
 #include "bcpl_runtime.h"
+#include <stdatomic.h>
 #include <stdlib.h>
 
 /**
@@ -26,15 +27,18 @@ bcpl_vector_t *bcpl_newvec(bcpl_word_t size, bcpl_word_t init_val) {
 }
 
 /**
- * @brief Get the size of a vector
+ * @brief Get the size of a vector (thread-safe)
  */
 bcpl_word_t bcpl_vecsize(const bcpl_vector_t *vec) {
   if (!vec) {
     return 0;
   }
 
-  // Check if it's a modern vector with magic number
-  if (vec->magic == BCPL_VECTOR_MAGIC) {
+  // Check if it's a modern vector with magic number using atomic load
+  // Cast to non-const for atomic access (read-only operation, safe)
+  bcpl_vector_t *mutable_vec = (bcpl_vector_t *)vec;
+  bcpl_word_t m = atomic_load_explicit(&mutable_vec->magic, memory_order_acquire);
+  if (m == BCPL_VECTOR_MAGIC) {
     return vec->size;
   }
 
