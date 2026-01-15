@@ -354,50 +354,11 @@ BCPL_EXPORT void bcpl_wrch(bcpl_word_t ch, bcpl_word_t stream_idx) {
 // =============================================================================
 // MEMORY MANAGEMENT
 // =============================================================================
-
-/**
- * @brief BCPL GETVEC - Allocate vector
- * @param size Size in words
- * @return Pointer to allocated vector or NULL
- */
-BCPL_EXPORT bcpl_vector_t *bcpl_getvec(bcpl_word_t size) {
-  if (size <= 0 || size > BCPL_MAX_VECTOR_SIZE) {
-    return NULL;
-  }
-
-  // Allocate memory for vector header + data
-  size_t total_size = sizeof(bcpl_vector_t) + (size * sizeof(bcpl_word_t));
-  bcpl_vector_t *vec = malloc(total_size);
-  if (!vec) {
-    return NULL;
-  }
-
-  // Initialize vector header
-  vec->size = size;
-  vec->refcount = 1;
-  vec->magic = BCPL_VECTOR_MAGIC;
-
-  // Initialize data area to zero
-  memset(vec->data, 0, size * sizeof(bcpl_word_t));
-
-  return vec;
-}
-
-/**
- * @brief BCPL FREEVEC - Free vector
- * @param vec Vector to free
- */
-BCPL_EXPORT void bcpl_freevec(bcpl_vector_t *vec) {
-  if (!vec || vec->magic != BCPL_VECTOR_MAGIC) {
-    return;
-  }
-
-  // Decrement reference count
-  if (--vec->refcount <= 0) {
-    vec->magic = 0; // Invalidate magic number
-    free(vec);
-  }
-}
+//
+// Memory management functions (bcpl_getvec, bcpl_freevec, bcpl_addref) are
+// provided by runtime/memory.c with thread-safe atomic reference counting.
+// See memory.c for the canonical implementation.
+//
 
 // =============================================================================
 // STRING OPERATIONS

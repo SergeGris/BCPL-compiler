@@ -3,14 +3,15 @@
  * @brief Unit tests for BCPL vector memory management.
  *
  * These tests validate the behaviour of the modern BCPL runtime's
- * vector allocation and reference counting primitives. A vector is
+ * vector allocation and atomic reference counting primitives. A vector is
  * expected to carry metadata describing its size, a magic number for
- * verification and a reference counter governing its lifetime.
+ * verification and a thread-safe reference counter governing its lifetime.
  *
  * @ingroup testing
  */
 
 #include "bcpl_runtime.h"
+#include <stdatomic.h>
 #include <stdio.h>
 
 #define TEST_ASSERT(cond, msg)                                             \
@@ -37,7 +38,7 @@ static int test_initial_allocation(void) {
 
     if (vec->magic == BCPL_VECTOR_MAGIC) {
         TEST_ASSERT(vec->size == 4, "vector size stored correctly");
-        TEST_ASSERT(vec->refcount == 1, "initial refcount is one");
+        TEST_ASSERT(atomic_load(&vec->refcount) == 1, "initial refcount is one");
     } else {
         bcpl_word_t *raw = (bcpl_word_t *)vec;
         TEST_ASSERT(raw[-1] == 4, "size stored correctly");
@@ -48,7 +49,7 @@ static int test_initial_allocation(void) {
 }
 
 /**
- * @brief Exercise reference counting when supported.
+ * @brief Exercise atomic reference counting.
  */
 static int test_reference_counting(void) {
     bcpl_vector_t *vec = bcpl_getvec(2);
@@ -60,13 +61,13 @@ static int test_reference_counting(void) {
         return 0;
     }
 
-    // Simulate an additional reference.
-    vec->refcount++;
-    TEST_ASSERT(vec->refcount == 2, "refcount incremented");
+    // Use bcpl_addref to atomically increment the reference count
+    bcpl_addref(vec);
+    TEST_ASSERT(atomic_load(&vec->refcount) == 2, "refcount incremented via bcpl_addref");
 
     // First free decrements but does not release.
     bcpl_freevec(vec);
-    TEST_ASSERT(vec->refcount == 1, "first free decremented refcount");
+    TEST_ASSERT(atomic_load(&vec->refcount) == 1, "first free decremented refcount");
 
     // Final free releases the vector; pointer must not be dereferenced
     // afterwards.

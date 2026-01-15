@@ -1,21 +1,27 @@
 /**
  * @file memory.c
- * @brief BCPL memory management implementation
+ * @brief BCPL memory management implementation with atomic reference counting
  * @author BCPL Compiler Modernization Team
  * @date 2025
+ *
+ * This module provides thread-safe vector allocation with atomic reference
+ * counting for safe concurrent access. It is the canonical implementation
+ * of BCPL memory management functions.
  */
 
 #include "bcpl_runtime.h"
+#include <stdatomic.h>
 #include <stdlib.h>
 #include <string.h>
 
 /**
- * @brief Allocate a BCPL vector
+ * @brief Allocate a BCPL vector with atomic reference counting
+ * @param size Number of words to allocate
+ * @return Pointer to allocated vector, or NULL on failure
  */
 bcpl_vector_t *bcpl_getvec(bcpl_word_t size) {
-  if (size == 0) {
-    // Zero-length allocations are unsupported by the BCPL runtime.
-    // Returning NULL communicates allocation failure to callers.
+  if (size <= 0) {
+    // Zero or negative allocations are unsupported
     return NULL;
   }
 
@@ -34,7 +40,7 @@ bcpl_vector_t *bcpl_getvec(bcpl_word_t size) {
   // Initialize the vector metadata
   vec->magic = BCPL_VECTOR_MAGIC;
   vec->size = size;
-  vec->refcount = 1;
+  atomic_init(&vec->refcount, 1);
 
   // Initialize data to zero for safety
   memset(vec->data, 0, size * sizeof(bcpl_word_t));
@@ -43,7 +49,23 @@ bcpl_vector_t *bcpl_getvec(bcpl_word_t size) {
 }
 
 /**
- * @brief Free a BCPL vector
+ * @brief Increase reference count of a vector (thread-safe)
+ * @param vec Vector to add reference to
+ * @return The same vector pointer for chaining
+ */
+bcpl_vector_t *bcpl_addref(bcpl_vector_t *vec) {
+  if (vec && vec->magic == BCPL_VECTOR_MAGIC) {
+    atomic_fetch_add(&vec->refcount, 1);
+  }
+  return vec;
+}
+
+/**
+ * @brief Free a BCPL vector (thread-safe reference counting)
+ * @param vec Vector to free
+ *
+ * Uses atomic decrement to safely handle concurrent freevec calls.
+ * The vector is only freed when the reference count reaches zero.
  */
 void bcpl_freevec(bcpl_vector_t *vec) {
   if (!vec) {
@@ -58,35 +80,19 @@ void bcpl_freevec(bcpl_vector_t *vec) {
     return;
   }
 
-  // Decrement reference count
-  if (vec->refcount > 1) {
-    vec->refcount--;
-    return;
+  // Atomically decrement reference count and check if we were the last reference
+  if (atomic_fetch_sub(&vec->refcount, 1) == 1) {
+    // We held the last reference - safe to free
+    vec->magic = 0; // Invalidate magic number
+    free(vec);
   }
-
-  // Reference count reached zero - actually free the memory
-  vec->magic = 0; // Clear magic number for safety
-  free(vec);
-}
-
-/**
- * @brief Increase reference count of a vector
- */
-bcpl_vector_t *bcpl_addref(bcpl_vector_t *vec) {
-  if (!vec) {
-    return NULL;
-  }
-
-  // Only increment for modern vectors with magic number
-  if (vec->magic == BCPL_VECTOR_MAGIC) {
-    vec->refcount++;
-  }
-
-  return vec;
 }
 
 /**
  * @brief Copy memory (BCPL movmem equivalent)
+ * @param dest Destination pointer
+ * @param src Source pointer
+ * @param count Number of words to copy
  */
 void bcpl_movmem(bcpl_word_t *dest, const bcpl_word_t *src, bcpl_word_t count) {
   if (!dest || !src || count <= 0) {

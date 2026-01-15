@@ -226,13 +226,14 @@ enum bcpl_error {
  * @brief BCPL vector structure
  *
  * Represents a BCPL vector with reference counting for automatic
- * memory management.
+ * memory management. The refcount field uses atomic operations for
+ * thread safety in concurrent contexts.
  */
 typedef struct bcpl_vector {
-  bcpl_word_t magic;    ///< Magic number for validation
-  bcpl_word_t size;     ///< Vector size in words
-  bcpl_word_t refcount; ///< Reference count
-  bcpl_word_t data[];   ///< Vector data
+  bcpl_word_t magic;               ///< Magic number for validation
+  bcpl_word_t size;                ///< Vector size in words
+  _Atomic bcpl_word_t refcount;    ///< Reference count (atomic for thread safety)
+  bcpl_word_t data[];              ///< Vector data
 } bcpl_vector_t;
 
 /**
