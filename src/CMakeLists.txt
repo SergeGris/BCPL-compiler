@@ -47,6 +47,8 @@ endif()
 include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/ir/ocode
+    ${CMAKE_CURRENT_SOURCE_DIR}/codegen
 )
 
 # =============================================================================
@@ -116,7 +118,7 @@ add_library(bcpl_runtime STATIC
     runtime/vectors.c
     runtime/startup.c
     runtime/rt.c
-    global.S  # Use .S for C preprocessing
+    platform/asm/global.S  # Use .S for C preprocessing
 )
 
 target_compile_options(bcpl_runtime PRIVATE ${BCPL_C_FLAGS})
@@ -207,15 +209,15 @@ apply_tooling_flags(mintcode_convert)
 # Select OCODE implementation based on architecture
 if(BCPL_ARCH_BITS EQUAL 64)
     message(STATUS "Using 64-bit OCODE implementation for ${TARGET_ARCH}")
-    set(OCODE_SOURCES oc.c ocode_64bit.c)
+    set(OCODE_SOURCES ir/ocode/oc.c ir/ocode/ocode_64bit.c)
     set(OCODE_DEFINES -DBCPL_USE_64BIT_OCODE=1)
 else()
     message(STATUS "Using legacy OCODE implementation for ${TARGET_ARCH}")
-    set(OCODE_SOURCES oc.c)
+    set(OCODE_SOURCES ir/ocode/oc.c)
     set(OCODE_DEFINES -DBCPL_USE_64BIT_OCODE=0)
 endif()
 
-add_executable(cg cg.c ${OCODE_SOURCES})
+add_executable(cg codegen/cg.c ${OCODE_SOURCES})
 target_compile_options(cg PRIVATE ${BCPL_C_FLAGS} ${OCODE_DEFINES})
 target_link_libraries(cg PRIVATE bcpl_runtime)
 apply_tooling_flags(cg)
@@ -225,7 +227,7 @@ set_target_properties(cg PROPERTIES OUTPUT_NAME "cg_${TARGET_ARCH}")
 # BCPL OPTIMIZER
 # =============================================================================
 
-add_executable(op op.c pt.c)
+add_executable(op compiler/op.c compiler/pt.c)
 target_compile_options(op PRIVATE ${BCPL_C_FLAGS})
 target_link_libraries(op PRIVATE bcpl_runtime)
 apply_tooling_flags(op)
@@ -274,7 +276,12 @@ add_custom_target(st_gen_${TARGET_ARCH}
 # LLVM BACKEND (OPTIONAL)
 # =============================================================================
 
-find_package(LLVM QUIET CONFIG)
+# Try to find LLVM, but gracefully handle cases where LLVM's CMake config
+# has unmet dependencies (e.g., missing zstd::libzstd_shared)
+set(LLVM_AVAILABLE OFF)
+if(NOT DEFINED BCPL_DISABLE_LLVM)
+    find_package(LLVM QUIET CONFIG)
+endif()
 if(LLVM_FOUND)
     message(STATUS "Found LLVM ${LLVM_PACKAGE_VERSION} - enabling LLVM backend")
 
@@ -295,9 +302,9 @@ if(LLVM_FOUND)
         -Wnon-virtual-dtor
     )
 
-    add_executable(llcg llcg.cpp)
+    add_executable(llcg codegen/llcg.cpp)
     target_compile_options(llcg PRIVATE ${BCPL_CXX_FLAGS})
-    target_sources(llcg PRIVATE oc.c)
+    target_sources(llcg PRIVATE ir/ocode/oc.c)
     target_link_libraries(llcg PRIVATE ${LLCG_LIBS} bcpl_runtime ocode_reader)
     apply_tooling_flags(llcg)
     set_target_properties(llcg PROPERTIES OUTPUT_NAME "llcg_${TARGET_ARCH}")

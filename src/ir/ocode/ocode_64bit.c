@@ -182,7 +182,7 @@ static bool process_arithmetic_64(ocode_context_64_t *ctx, ocode_op_64_t op) {
   ctx->load_stack_size -= attr->stack_pops;
   if (attr->stack_pushes > 0) {
     ctx->load_stack[ctx->load_stack_size].value = result;
-    ctx->load_stack[ctx->load_stack_size].type = X_R;
+    ctx->load_stack[ctx->load_stack_size].ocode_op_64.type = X_R;
     ctx->load_stack[ctx->load_stack_size].generation =
         ctx->current_generation++;
     ctx->load_stack_size++;
@@ -219,7 +219,7 @@ static bool process_memory_64(ocode_context_64_t *ctx, ocode_op_64_t op) {
     // Push result
     ctx->load_stack_size -= attr->stack_pops;
     ctx->load_stack[ctx->load_stack_size].address = (bcpl_word_t *)ptr;
-    ctx->load_stack[ctx->load_stack_size].type = X_R;
+    ctx->load_stack[ctx->load_stack_size].ocode_op_64.type = X_R;
     ctx->load_stack[ctx->load_stack_size].generation =
         ctx->current_generation++;
     ctx->load_stack_size++;
@@ -238,7 +238,7 @@ static bool process_memory_64(ocode_context_64_t *ctx, ocode_op_64_t op) {
 
     ctx->load_stack_size -= attr->stack_pops;
     ctx->load_stack[ctx->load_stack_size].value = value;
-    ctx->load_stack[ctx->load_stack_size].type = X_R;
+    ctx->load_stack[ctx->load_stack_size].ocode_op_64.type = X_R;
     ctx->load_stack[ctx->load_stack_size].generation =
         ctx->current_generation++;
     ctx->load_stack_size++;
@@ -278,7 +278,7 @@ static bool process_atomic_64(ocode_context_64_t *ctx, ocode_op_64_t op) {
 
     ctx->load_stack_size -= attr->stack_pops;
     ctx->load_stack[ctx->load_stack_size].value = value;
-    ctx->load_stack[ctx->load_stack_size].type = X_R;
+    ctx->load_stack[ctx->load_stack_size].ocode_op_64.type = X_R;
     ctx->load_stack[ctx->load_stack_size].generation =
         ctx->current_generation++;
     ctx->load_stack_size++;
@@ -298,7 +298,7 @@ static bool process_atomic_64(ocode_context_64_t *ctx, ocode_op_64_t op) {
 
     ctx->load_stack_size -= attr->stack_pops;
     ctx->load_stack[ctx->load_stack_size].value = old_value;
-    ctx->load_stack[ctx->load_stack_size].type = X_R;
+    ctx->load_stack[ctx->load_stack_size].ocode_op_64.type = X_R;
     ctx->load_stack[ctx->load_stack_size].generation =
         ctx->current_generation++;
     ctx->load_stack_size++;
@@ -312,7 +312,7 @@ static bool process_atomic_64(ocode_context_64_t *ctx, ocode_op_64_t op) {
 
     ctx->load_stack_size -= attr->stack_pops;
     ctx->load_stack[ctx->load_stack_size].value = success ? 1 : 0;
-    ctx->load_stack[ctx->load_stack_size].type = X_R;
+    ctx->load_stack[ctx->load_stack_size].ocode_op_64.type = X_R;
     ctx->load_stack[ctx->load_stack_size].generation =
         ctx->current_generation++;
     ctx->load_stack_size++;
@@ -381,7 +381,7 @@ uint32_t ocode_64_optimize_load_stack(ocode_context_64_t *ctx) {
 
   // Constant folding opportunities
   for (size_t i = 0; i < ctx->load_stack_size - 1; i++) {
-    if (ctx->load_stack[i].type == X_N && ctx->load_stack[i + 1].type == X_N) {
+    if (ctx->load_stack[i].ocode_op_64.type == X_N && ctx->load_stack[i + 1].ocode_op_64.type == X_N) {
       // Two constants can potentially be folded
       optimizations++;
     }

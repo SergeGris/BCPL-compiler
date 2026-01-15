@@ -44,7 +44,7 @@ static inline uint32_t ocode_64_peephole_x86_64(ocode_context_64_t *ctx) {
     load_stack_entry_64_t *entry2 = &ctx->load_stack[i + 1];
 
     // Look for opportunities to use x86-64 specific instructions
-    if (entry1->type == X_N && entry2->type == X_N) {
+    if (entry1->ocode_op_64.type == X_N && entry2->ocode_op_64.type == X_N) {
       // Could combine constants using LEA instruction
       optimizations++;
     }

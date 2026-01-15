@@ -3,8 +3,11 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # General build outputs (directories)
 # ─────────────────────────────────────────────────────────────────────────────
+# All build directories should be under /build/ with presets
+# These patterns catch ad-hoc builds that bypass presets
 /build/
 /build-*/
+/build_*/
 /builds/
 /archive/legacy_builds/
 /install_test/
